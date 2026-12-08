@@ -1,0 +1,116 @@
+<nav class="tk" aria-label="Pattern views"><span class="tkt"><a href="/pattern" aria-current="page">Map view</a><a href="/pattern/cockpit">Cockpit view</a></span></nav>
+<div id="course" class="course"></div>
+<header class="band top"><div class="wrap">
+<div class="tohrow"><button type="button" id="toHome" class="tohome">‹ Home</button><button type="button" id="toDrills" class="tohome">Practice</button></div>
+<h1 id="hTitle">PAO traffic pattern</h1>
+<p>Tap a number to see each step. Use ← → to fly the pattern. Chair-fly it out loud before our lesson.</p>
+<div class="controls">
+<div><span class="ctl-l">Airport</span><div class="seg" id="apt"><button type="button" data-v="PAO">KPAO<small>Palo Alto</small></button><button type="button" data-v="SQL">KSQL<small>San Carlos</small></button></div></div>
+<div><span class="ctl-l">Runway</span><div class="seg" id="rwy"><button type="button" data-v="31">Rwy 31</button><button type="button" data-v="13">Rwy 13</button></div></div>
+<div class="apt-PAO"><span class="ctl-l">Traffic</span><div class="seg" id="side"><button type="button" data-v="bay"></button><button type="button" data-v="pen"></button></div></div>
+<div class="apt-PAO"><span class="ctl-l" id="extl">Tower says</span><div class="seg" id="ext"><button type="button" data-v="0">Normal</button><button type="button" data-v="1">Extend downwind</button></div></div>
+</div>
+</div></header>
+
+<main class="band main wrap">
+<button type="button" id="fsBig" class="fsbig">TRAFFIC PATTERN IN FULL SCREEN</button>
+<div class="mapbox" id="mbox">
+<div class="mhead">
+<div class="seg tabs" id="view"><button type="button" data-v="dia">Diagram</button><button type="button" data-v="sat">Satellite</button></div>
+<span id="mtitle"></span>
+<span class="fsctl"><select id="fsA" aria-label="Airport"><option value="PAO">KPAO</option><option value="SQL">KSQL</option></select><select id="fsR" aria-label="Runway"><option value="31">Rwy 31</option><option value="13">Rwy 13</option></select><select id="fsS" aria-label="Traffic"></select><select id="fsE" aria-label="Pattern"><option value="0">Normal</option><option value="1">Extend downwind</option></select></span>
+<button type="button" id="quiz" class="tog" aria-pressed="false">Quiz me</button>
+<button type="button" id="moreInfo" class="tog">MORE INFO</button>
+<button type="button" id="fsAll" class="tog">SHOW ALL</button>
+<button type="button" id="help" class="tog" aria-label="How to use">?</button>
+<button type="button" id="pdfBtn" class="tog" title="Save this pattern as a one-page PDF">⤓ PDF</button><button type="button" id="fsb">⛶ Full screen</button></div>
+<div id="map" aria-label="Zoomable satellite map of the airport with the traffic pattern">
+<img id="imgW" src="/images/pattern/wide.jpg" alt="">
+<img id="imgC" src="/images/pattern/close.jpg" alt="">
+<svg id="ov"></svg>
+<div id="tags"></div>
+<div class="views"><button type="button" id="vAll">Whole pattern</button><button type="button" id="vRwy">Runway close-up</button></div>
+<div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+<div class="attr">Imagery ©Google · overlay not for navigation</div>
+</div>
+<div id="anBar" class="anbar"><div class="anrow"><button type="button" id="anPlay" class="anplay">▶ Play the pattern</button><span class="ansp" role="group" aria-label="Speed"><button type="button" data-sp="0.5">½×</button><button type="button" data-sp="1">1×</button><button type="button" data-sp="2">2×</button></span><button type="button" id="anStop" class="anstop" aria-label="Stop the animation">■ Stop</button><span class="anhint">Watch it fly, with traffic</span></div><div id="anCap" class="ancap" aria-live="polite"></div></div>
+<div id="dia" hidden><svg id="dsv" role="img" aria-label="Diagram of the traffic pattern"></svg><div id="dtags"></div></div>
+<div class="fsnav"><button type="button" id="fsPrev" aria-label="Previous step">←</button><span id="fsName"></span><button type="button" id="fsNext" aria-label="Next step">→</button></div>
+<div class="tut" id="tut" hidden role="dialog" aria-label="How to use"><b>How to use</b><ul><li>Tap <span class="k">→</span> to fly to the next step, <span class="k">←</span> to go back</li><li>Or tap any <b>number</b> on the pattern</li><li><b>MORE INFO</b> for the full checklist and tips</li><li><b>SHOW ALL</b> to see every step at once</li><li><b>EXIT</b> to change runway or view</li></ul><button type="button">Got it ✕</button><i class="tip" aria-hidden="true"></i></div>
+<div class="hint" id="hint">Tap a number to see its setup</div>
+<div class="legend">
+<span><i class="sw" style="background:var(--clm)"></i>↑ Climb</span>
+<span><i class="sw" style="background:var(--lvl)"></i>= Level</span>
+<span><i class="sw" style="background:var(--dsc)"></i>↓ Descend</span>
+<span><i class="sw" style="background:var(--lnd)"></i>▼ Landing</span>
+<span><i class="sw" style="background:var(--gnd)"></i>● Ground</span>
+<span id="ringsL">Rings: GPS distance direct KPAO (1, 2, 3 NM)</span>
+</div>
+<div id="pop" hidden></div>
+</div>
+<section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<section class="band more"><div class="wrap">
+<div class="card apt-PAO">
+<h3>Altitudes (AGL)</h3>
+<div class="scroll"><table><thead><tr><th>Point</th><th class="n">Bayside</th><th class="n">Peninsula</th></tr></thead>
+<tbody>
+<tr><td>Pattern altitude (TPA)</td><td class="n">800 ft</td><td class="n">1,000 ft</td></tr>
+<tr><td>Turn crosswind (TPA − 300)</td><td class="n">500 ft</td><td class="n">700 ft</td></tr>
+<tr><td>Turn base (TPA − 200 to 300)</td><td class="n">500–600 ft</td><td class="n">700–800 ft</td></tr>
+<tr><td>Turn final</td><td class="n">400–500 ft</td><td class="n">400–500 ft</td></tr>
+</tbody></table></div>
+<p class="fine">Rwy 31: bayside is right traffic, peninsula is left traffic. Rwy 13: bayside is left traffic, peninsula is right traffic.</p>
+</div>
+<div class="card apt-SQL">
+<h3>KSQL altitudes (AGL)</h3>
+<div class="scroll"><table><thead><tr><th>Point</th><th class="n">Rwy 30 · right</th><th class="n">Rwy 12 · left</th></tr></thead>
+<tbody>
+<tr><td>Pattern altitude (TPA)</td><td class="n">800 ft</td><td class="n">800 ft</td></tr>
+<tr><td>Turn crosswind</td><td class="n">Just past the diamond-shaped waterway</td><td class="n">As soon as traffic permits</td></tr>
+<tr><td>Turn downwind</td><td class="n">Not before 800 ft</td><td class="n">At 800 ft</td></tr>
+<tr><td>Turn base</td><td class="n">500–600 ft</td><td class="n">500–600 ft</td></tr>
+<tr><td>Turn final</td><td class="n">400–500 ft</td><td class="n">400–500 ft</td></tr>
+</tbody></table></div>
+<p class="fine">Both patterns are on the bay side: Rwy 30 is right traffic, Rwy 12 is left traffic.</p>
+</div>
+<div class="card apt-SQL">
+<h3>KSQL noise abatement</h3>
+<ul>
+<li>Rwy 30: fly straight out until just past the diamond-shaped waterway. Reduce power as soon as safe. Delay the downwind turn until 800 ft.</li>
+<li>Rwy 12: turn left 20° to heading 100 as soon as safe.</li>
+<li>Avoid flying over homes in noise-sensitive areas. Calm-wind runway is 12.</li>
+<li>Pattern work: weekdays 8:00 AM to 2 hours after sunset; weekends and holidays 9:30 AM to 6:00 PM. None when the tower is closed.</li>
+<li><b>Tower instructions come first.</b></li>
+</ul>
+<p class="fine">Source: San Carlos Airport Voluntary Noise Abatement Procedures (San Mateo County Airports).</p>
+</div>
+<div class="card apt-PAO">
+<h3>Noise abatement</h3>
+<ul>
+<li>Rwy 31: turn right 10° (heading 320) after takeoff and climb over the bay.</li>
+<li>No left turns before the Dumbarton Bridge.</li>
+<li>Stay out of the residential area northwest of the field below 1,500 ft AGL unless ATC tells you otherwise.</li>
+<li>Use reduced power when it's safe. Even 200 RPM less makes a real difference.</li>
+<li><b>Tower instructions come first.</b> They override noise abatement.</li>
+</ul>
+<p class="fine">Source: <a href="https://paloaltoairport.org/noise-abatement/" target="_blank" rel="noopener">Palo Alto Airport noise abatement</a></p>
+</div>
+<div class="card">
+<h3>Fly it right</h3>
+<ul>
+<li><b>Pitch controls airspeed. Power controls altitude.</b></li>
+<li>Once you're descending, fix altitude with power and keep the right airspeed.</li>
+<li>Extended downwind: keep downwind settings and pattern altitude until tower calls your base.</li>
+<li>RPM numbers are a starting point. Adjust as needed.</li>
+<li style="color:var(--go);font-weight:700">If you can't hold a stabilized descent on final, GO AROUND.</li>
+</ul>
+<p class="fine">We'll practice this and adjust as we go. Questions? Reach out anytime.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Pattern drawn approximately on the photo, not for navigation. Always follow ATC, the POH and club procedures. Imagery ©Google.</div></footer>
+
+<div id="sheet" class="psheet"></div>
+<div id="pdfPrev" hidden><div class="pbar"><b>PDF preview · 1 page</b><button type="button" id="pdfDl" class="pri">⤓ DOWNLOAD PDF</button><button type="button" id="pdfPrint">PRINT</button><button type="button" id="pdfX">CLOSE</button><span id="pdfMsg"></span></div><div class="pwrap"><div id="pdfView"></div></div></div>

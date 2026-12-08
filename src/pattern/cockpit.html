@@ -1,0 +1,72 @@
+<nav class="tk" aria-label="Pattern views"><span class="tkt"><a href="/pattern">Map view</a><a href="/pattern/cockpit" aria-current="page">Cockpit view</a></span></nav>
+<div class="wrap">
+<h1>PAO Traffic Pattern · Cockpit View</h1>
+<p class="lead">Sit in the left seat of a C172S and watch the pattern at <span id="leadAp">Palo Alto (KPAO)</span>. <b>Watch</b> the pattern leg by leg, then test your scan in <b>Practice</b> or <b>Checkride</b>: catch what's wrong before the 20-second timer runs out.</p>
+
+<div class="box" id="box">
+ <div class="bar">
+  <div class="seg mseg"><button data-m="watch">WATCH</button><button data-m="flow">FLOW</button><button data-m="practice">PRACTICE</button><button data-m="check">CHECKRIDE</button></div>
+  <div class="seg"><b>Airport</b><button data-a="PAO">KPAO</button><button data-a="SQL">KSQL</button></div>
+  <div class="seg"><b>Runway</b><button data-r="31">31</button><button data-r="13">13</button></div>
+  <div class="seg" id="trSeg"><b>Traffic</b><button data-s="bay" id="sb"></button><button data-s="pen" id="sp"></button></div>
+  <button id="voice" class="tro"></button><button id="help2" class="tro" aria-label="How the trainer works">?</button><button id="landBtn">↻ LANDSCAPE</button><button id="fsBtn">FULL SCREEN</button>
+ </div>
+ <div class="rot" id="rot"><div><div class="rotIc">📱↻</div><b>Turn your phone sideways</b><span>The cockpit fills the screen in landscape.</span><button id="rotX">Stay upright</button></div></div>
+ <div class="head">
+  <span id="chip">● GROUND</span><span id="name">1. Takeoff</span><span id="sub"></span>
+ </div>
+ <div class="views">
+  <svg id="win" viewBox="0 0 680 150" aria-label="Windshield view">
+   <defs><clipPath id="cp"><rect width="680" height="150"/></clipPath></defs>
+   <g clip-path="url(#cp)">
+    <g id="world">
+     <rect x="-900" y="-900" width="2500" height="990" fill="#8ab8e6"/>
+     <rect x="-900" y="60" width="2500" height="30" fill="#b9d4ee"/>
+     <rect x="-900" y="90" width="2500" height="900" fill="#6f8350"/>
+     <path id="hills" fill="#5d6f45"/>
+     <polygon id="bayP" points="0,0" fill="#5b8fb0"/>
+     <path id="dotsP" fill="#4a5a36"/>
+     <polygon id="ww" points="0,0" fill="#1f4f6b" stroke="#7dd3fc" stroke-width="1.2"/>
+     <polygon id="rwy" points="0,0" fill="#4b525c" stroke="#a3abb5" stroke-width="1.4" stroke-linejoin="round"/>
+     <path id="mk" fill="#f3f4f6"/>
+     <text id="rn" font-weight="700" fill="#fff" text-anchor="middle"></text>
+     <g id="papi"></g>
+     <g id="trf" style="display:none" transform="translate(470 64)"><g class="drift"><path d="M-16 0 H16 M0 -1 V5 M-5 7 H5" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/><circle cy="1" r="2.4" fill="#1f2937"/></g></g>
+    </g>
+    <rect width="680" height="18" fill="#cfd4da"/>
+    <line id="strut" x1="0" y1="0" x2="0" y2="0" stroke="#e5e7eb" stroke-width="9" stroke-linecap="round"/>
+    <path d="M0 150 L0 128 Q340 108 680 128 L680 150 Z" fill="#1c1c1c"/>
+    <g id="banG"><defs><clipPath id="banC"><rect x="180" y="22" width="320" height="26" rx="13"/></clipPath></defs><rect x="180" y="22" width="320" height="26" rx="13" fill="rgba(17,24,39,.72)"/><rect id="banF" clip-path="url(#banC)" x="180" y="22" width="0" height="26" fill="#4b5563"/><rect x="180" y="22" width="320" height="26" rx="13" fill="none" stroke="#fff" stroke-opacity=".55"/><text id="banT" x="340" y="39.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle"></text></g><text id="banS" x="340" y="62" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" style="paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px"></text>
+    <g id="coG" style="opacity:0;transition:opacity .4s"><rect x="250" y="70" width="180" height="24" rx="6" fill="rgba(0,0,0,.6)"/><text id="coT" x="340" y="86.5" font-size="13" font-weight="700" fill="#fde047" text-anchor="middle"></text></g>
+    <text id="look" x="340" y="144" text-anchor="middle" font-size="11" fill="#9ca3af">Looking forward</text>
+    <rect id="fdb" x="8" y="52" width="0" height="18" rx="4" fill="rgba(0,0,0,.55)"/><text id="fd" x="16" y="65" font-size="11" fill="#fff" font-weight="600"></text>
+    <rect class="zone" data-z="win" x="3" y="20" width="674" height="104" rx="8"/><text class="zlbl" x="12" y="119" font-size="10" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px;pointer-events:none">OUTSIDE · tap the view</text>
+   </g>
+  </svg>
+  <svg id="panel" viewBox="0 0 680 392" aria-label="C172S instrument panel"></svg>
+ </div>
+ <div class="side">
+  <div class="looks"><button data-l="-1">◀ Look left</button><button data-l="0" class="on">Forward</button><button data-l="1">Look right ▶</button></div>
+  <div id="cfgLbl"></div>
+  <div class="cfg" id="cfg"></div>
+  <div id="tbar" class="tro"><i></i></div>
+  <div class="mrow"><div id="mm"><svg id="mini" viewBox="-40 0 280 218" aria-label="Pattern map: where you are"></svg></div><div id="say"></div></div>
+  <div id="flowCtl" style="display:none"><button type="button" id="fRep">↻ Repeat leg</button><button type="button" id="fLoop" aria-pressed="false">Loop this leg: off</button><small>Tap a leg dot to start there</small></div><div class="tnav tro"><button id="allGood">ALL GOOD ✓</button><button id="act">START FLIGHT ▶</button></div>
+  <div id="fbtns" style="display:none"><div class="fbr"><button data-f="Crack">CRACK</button><button data-f="Shift">SHIFT</button><button data-f="Idle">IDLE</button><button data-f="Flare">FLARE</button></div><div id="fmsg"></div></div>
+  <div class="spd" id="spdRow"><span>Speed</span><button data-v="0.5">½×</button><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="4">4×</button></div>
+  <div class="nav"><button id="prev" aria-label="Previous step">←</button><button id="play">▶ PLAY</button><button id="next" aria-label="Next step">→</button></div>
+  <div class="dots" id="dots"></div>
+ </div>
+<div id="tut" class="ovl"><div class="card">
+ <h2>How the scan trainer works</h2>
+ <ol><li>Fly the pattern leg by leg. On each leg, <b>scan</b>: the six-pack, power, flaps, LGEMPS items, and outside (use Look left / right).</li>
+ <li>Something wrong? <b>Tap it</b>: the instrument, the knob or switch, or the windshield.</li>
+ <li>Everything right? Tap <b>ALL GOOD</b>.</li>
+ <li>You have <b>20 seconds</b> per leg. Practice shows the TARGET numbers and gives a hint after 10 s. Checkride doesn't.</li>
+ <li>At the end, tap <b>CRACK → SHIFT → IDLE → FLARE</b> at the right moments, then read your debrief.</li></ol>
+ <div class="row"><button id="tutTry" class="pri">TRY A PRACTICE ROUND</button><button id="tutSkip">SKIP</button></div></div></div>
+<div id="deb" class="ovl2"><h2>Debrief</h2><div id="debBody"></div><div class="row"><button id="copyDeb" class="pri">COPY DEBRIEF</button><button id="again">FLY AGAIN</button><button id="toWatch">WATCH MODE</button></div><div id="copyMsg"></div></div>
+</div>
+<p class="note">Faults are random, so no two flights are the same. Numbers are typical for a C172S at KPAO and KSQL; always follow your POH.</p>
+
+</div>

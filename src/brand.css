@@ -1,0 +1,381 @@
+/*
+  Brand roles: Premium Aviation Minimalism.
+  Primary #0B192C · Action #2563EB · Accent #38BDF8 · Background #F8FAFC
+  Loaded after the page stylesheets so these roles win.
+*/
+
+/* Buttons: one clear action color. */
+.button {
+  min-height: 44px;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.button svg,
+.text-link svg,
+.feature-link svg,
+.back-link svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.button-dark {
+  color: #fff;
+  background: var(--action);
+  box-shadow: 0 1px 2px rgb(11 25 44 / 12%);
+}
+
+.button-dark:hover {
+  background: var(--action-dark);
+}
+
+.button-outline {
+  border-color: #cbd5e1;
+  color: var(--primary);
+  background: #fff;
+}
+
+.button-outline:hover {
+  border-color: #93c5fd;
+  color: var(--action-dark);
+  background: #eff6ff;
+}
+
+.button-quiet {
+  color: var(--action);
+}
+
+.button-quiet:hover {
+  background: #eff6ff;
+}
+
+button:focus-visible,
+a:focus-visible,
+.custom-amount:focus-within,
+label.topic-chip:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Header and footer: deep navy. */
+.site-header {
+  border-bottom-color: #16263c;
+  background: var(--primary);
+}
+
+.site-brand-mark {
+  border-color: #2a3c56;
+  color: var(--accent);
+}
+
+.site-brand-mark svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentcolor;
+}
+
+.site-brand-copy strong {
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.site-brand-copy small {
+  color: #8fa3bf;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.site-nav-link {
+  color: #c4cfdd;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site-nav-link:hover {
+  color: #fff;
+  background: #13263f;
+}
+
+.site-nav-link.is-active {
+  color: #fff;
+  background: #14294a;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.site-nav-cta,
+.site-nav-cta:hover {
+  border-color: transparent;
+  color: #fff;
+}
+
+.site-nav-cta {
+  background: var(--action);
+}
+
+.site-nav-cta:hover {
+  background: var(--action-dark);
+}
+
+.menu-toggle {
+  border-color: #2a3c56;
+  color: #fff;
+  font-size: 14px;
+}
+
+.menu-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.site-footer {
+  color: #a9b8cc;
+  background: var(--primary);
+}
+
+.site-footer-inner strong {
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+
+.site-footer-tagline {
+  margin-top: 6px !important;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 15px !important;
+  font-weight: 700;
+}
+
+.site-footer-inner p,
+.site-footer-links {
+  font-size: 14px;
+}
+
+.site-footer-note {
+  color: #7f91a9;
+  font-size: 13px;
+}
+
+/* Headings: Manrope, tight and confident. */
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+.eyebrow-line {
+  background: var(--accent);
+}
+
+.eyebrow {
+  color: #64748b;
+}
+
+/* Dark brand cards. */
+.feature-card.is-coaching,
+.contact-side-card:not(.is-quiet) {
+  border-color: #1b2c44;
+  background:
+    radial-gradient(circle at 100% 0, rgb(56 189 248 / 16%), transparent 55%),
+    var(--primary);
+}
+
+.feature-card.is-coaching .feature-link {
+  color: var(--accent);
+}
+
+.coach-icon {
+  color: var(--primary);
+  background: var(--accent);
+}
+
+/* Icon tiles and round arrows. */
+.feature-icon,
+.continue-icon,
+.message-mark,
+.reminder-mark,
+.round-arrow {
+  display: grid;
+  place-items: center;
+}
+
+.feature-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.round-arrow svg,
+.continue-icon svg,
+.reminder-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.message-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.message-mark {
+  color: var(--action);
+  background: #dbeafe;
+}
+
+/* Links. */
+.text-link,
+.feature-link,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--action);
+}
+
+.feature-link.muted {
+  color: #64748b;
+}
+
+/* Hero stamp: crisp instrument-style ring. */
+.hero-stamp {
+  border-color: #cbd5e1;
+  color: var(--primary);
+}
+
+.stamp-symbol {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.stamp-symbol svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Placeholders the owner still needs to fill in. */
+.placeholder,
+.to-add {
+  border-color: #93c5fd;
+  color: var(--action-dark);
+  background: #eff6ff;
+}
+
+.concept-banner {
+  border-color: #93c5fd;
+  color: #1e3a8a;
+  background: #eff6ff;
+}
+
+.concept-banner span {
+  color: #fff;
+  background: var(--action);
+}
+
+.preview-note {
+  border-left-color: var(--accent);
+  color: #475569 !important;
+  background: #f0f9ff;
+}
+
+/* Errors stay red so they are never mistaken for brand color. */
+.field-error,
+.support-hint {
+  color: #b91c1c;
+}
+
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: #f87171;
+}
+
+.form-alert {
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+/* Inline icons inside chips and small labels. */
+.topic-chip svg,
+.vote-button svg,
+.support-promises svg,
+.tool-badge svg,
+.completed-label svg,
+.leg-complete svg,
+.step-check svg,
+.lesson-check svg,
+.point-mark svg,
+.disclaimer-icon svg,
+.takeaway-star svg,
+.side-asterisk svg {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  vertical-align: -0.125em;
+}
+
+.vote-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.support-promises li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.support-promises li::before {
+  content: none;
+}
+
+.support-promises svg {
+  color: var(--action);
+}
+
+.radio-tower svg {
+  width: 26px;
+  height: 26px;
+}
+
+
+.hero-stamp {
+  transform: none;
+}
+
+/* Footer divider lines up with the content above it. */
+.site-footer-note {
+  background: none;
+}
+
+.site-footer-note::before {
+  display: block;
+  height: 1px;
+  margin: -16px 0 16px;
+  background: #1b2c44;
+  content: '';
+}
+
+@media (max-width: 500px) {
+  .hero-stamp {
+    display: none;
+  }
+}
+
+/* Copyright line under the footer note */
+.site-footer-copy { display: block; margin-top: 6px; }

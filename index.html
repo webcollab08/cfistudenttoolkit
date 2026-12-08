@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Confidence before takeoff. Free radio and traffic pattern practice for student pilots, by CFI Aira."
+    />
+    <meta name="theme-color" content="#0b192c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>CFI Aira · Confidence before takeoff.</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Lets Netlify detect the contact form at deploy time; the Vue form posts to it. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="role" />
+      <input type="text" name="topic" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+    <!-- "Having trouble?" reports from the Traffic Pattern Trainer and Cockpit View. -->
+    <form name="trouble" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="site" />
+      <input type="text" name="page" />
+      <textarea name="what"></textarea>
+      <input type="text" name="device" />
+      <input type="text" name="bot-field" />
+    </form>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

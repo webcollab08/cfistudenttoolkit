@@ -1,0 +1,147 @@
+/*
+  Touch and small-screen adjustments, loaded last so they win.
+  - Touch screens: every tappable item is at least 44px tall.
+  - Touch screens: no hover "lift" that sticks after a tap.
+*/
+
+/* Tablets: keep three short cards side by side before stacking. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .value-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Long dialogs scroll inside short screens. */
+.booking-dialog {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Touch screens: comfortable tap targets. */
+@media (pointer: coarse), (max-width: 760px) {
+  .button,
+  .menu-toggle,
+  .site-nav-link,
+  .tool-tab,
+  .airport-option,
+  .topic-chip,
+  .vote-button,
+  .amount-chip,
+  .frequency-toggle button,
+  .listen-button {
+    min-height: 44px;
+  }
+
+  .vote-button,
+  .topic-chip {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-nav-link {
+    display: flex;
+    align-items: center;
+  }
+
+  .booking-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .back-link,
+  .text-link,
+  .site-footer-links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .back-link {
+    margin-top: -34px;
+    margin-bottom: 12px;
+  }
+
+  .site-footer-links {
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+
+  /* Stop inputs from triggering iOS zoom-on-focus (needs 16px). */
+  .field input,
+  .field textarea,
+  .field select,
+  .custom-amount input {
+    font-size: 16px;
+  }
+}
+
+/* Touch screens: no hover lift that sticks after tapping. */
+@media (hover: none) {
+  .button:hover,
+  .track-card:hover,
+  a.feature-card:hover,
+  button.feature-card:hover {
+    transform: none;
+  }
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .site-brand {
+    min-height: 44px;
+  }
+}
+
+/* Phones: session price moves under the description instead of squeezing it. */
+@media (max-width: 500px) {
+  .session-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+
+  .session-meta {
+    display: flex;
+    grid-column: 2;
+    align-items: baseline;
+    gap: 8px;
+    margin-left: 0;
+  }
+
+  .session-title small {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
+/* One shared side margin, so the header, page content and footer line up
+   on the same left and right edges at every screen size. */
+:root {
+  --gutter: 5.2%;
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --gutter: 58px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  :root {
+    --gutter: 15px;
+  }
+}
+
+.page-content,
+.site-header-inner,
+.site-footer-inner,
+.site-footer-note {
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+}
