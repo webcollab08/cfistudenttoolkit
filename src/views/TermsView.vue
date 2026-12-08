@@ -67,12 +67,5 @@ import { RouterLink } from 'vue-router'
         </p>
       </section>
     </div>
-
-    <div class="disclaimer">
-      <p>
-        <strong>Practice tool.</strong> This is for student pilots to practice with, not an official
-        source. Always follow your instructor, current charts and ATC.
-      </p>
-    </div>
   </section>
 </template>
