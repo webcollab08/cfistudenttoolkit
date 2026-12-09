@@ -1,43 +1,140 @@
-// About page content, taken from Aira's LinkedIn profile (exported December 2026).
-// Anything set to null shows as "To add" on the page.
+// About page content. Facts come from Aira's LinkedIn profile (exported December 2026);
+// nothing here is invented, so anything the profile doesn't cover (flight hours,
+// hobbies) is left empty until Aira fills it in.
 // Contact details from the profile are deliberately left out: the contact form reaches Aira.
 
 export const owner = {
   name: 'Aira',
-  fullName: 'Aira Gabriella Pagcu-Dazo',
+  fullName: 'Aira Gabriella Pagcu-Dazo', // used only in the photo's alt text
   role: 'Certified Flight Instructor',
-  story:
-    "I've been a flight instructor since 2023, first at California Airways in Hayward and now at West Valley Flying Club in Palo Alto, training students for their Private and Commercial pilot certificates. I've also flown as a Part 135 captain with Star Marianas Air, carrying passengers and cargo on overwater flights between Saipan, Tinian, Rota and Guam in a Piper PA-32-300. Those flights taught me how much good preflight planning and calm decision-making matter, and that's what I bring to every lesson." as
-    | string
-    | null,
+  location: 'Hayward, California',
+  intro:
+    "I'm a flight instructor and former Part 135 captain who still gets a thrill every time the wheels leave the runway. I teach with patience, fly with precision, and built the Student Pilot Toolkit so you can keep practicing while the airplane is on the ground.",
+  // "My aviation journey", one paragraph per entry.
+  journey: [
+    'My path to the cockpit started on the ground. I helped travelers check in and board in San Francisco, then spent five years at SITA keeping airport systems running, from check-in kiosks to flight information displays. I was surrounded by airplanes every day, and before long I wanted to be the one flying them.',
+    'I earned my instrument rating in 2022 and started instructing in 2023 at California Airways in Hayward, training Private and Commercial pilot students.',
+    'Then came island flying. As a Part 135 captain with Star Marianas Air, I carried passengers and cargo over open ocean between Saipan, Tinian, Rota and Guam in a Piper PA-32-300.',
+    'Today I teach at West Valley Flying Club in Palo Alto, helping the next generation of pilots find their own confidence in the air.',
+  ],
+  quote:
+    'Flying over open water taught me how much good preflight planning and calm decision-making matter. That is what I bring to every lesson.',
   photo: '/images/aira.jpg' as string | null, // file lives in public/images/
   linkedin: 'https://www.linkedin.com/in/aira-gabriella-pagcu-dazo-10940b345/' as string | null,
 }
 
-export const ownerFacts: { label: string; value: string | null }[] = [
-  {
-    label: 'Certificates & ratings',
-    value: 'Commercial Pilot, Airplane Single & Multi-Engine Land · Instrument Rating',
-  },
-  { label: 'Teaching at', value: 'West Valley Flying Club, Palo Alto' },
-  { label: 'Instructing since', value: '2023' },
-  { label: 'Based in', value: 'Hayward, California' },
+// Total flight time, e.g. '1,200+'. Left empty: the profile doesn't list hours.
+export const flightHours: string | null = null
+
+// The highlight strip under the hero. Every figure comes from the profile below.
+export const highlights: { value: string; label: string }[] = [
+  ...(flightHours ? [{ value: flightHours, label: 'Flight hours logged' }] : []),
+  { value: '2023', label: 'Teaching students to fly since' },
+  { value: 'Part 135', label: 'Former captain on overwater routes' },
+  { value: 'ASEL · AMEL · IR', label: 'Single-engine, multi-engine and instrument' },
+  ...(flightHours ? [] : [{ value: '2019', label: 'Working around airports since' }]),
 ]
 
-export const teachingValues = [
+export const aircraftFlown = ['Piper PA-32-300 (Part 135 passenger and cargo)']
+
+export const trainingGiven = [
+  'Private Pilot certificate',
+  'Commercial Pilot certificate',
+  'Ground school',
+]
+
+// Career milestones, oldest first, for the flight-path timeline.
+export interface Milestone {
+  date: string
+  title: string
+  text: string
+  kind: 'flying' | 'ground' | 'education' | 'license'
+}
+
+export const milestones: Milestone[] = [
   {
-    title: 'Lessons built around you',
-    text: 'Personalized lesson plans tailored to how you learn best, always within FAA rules and club safety procedures.',
+    date: '2013 – 2017',
+    title: 'A degree in technology',
+    text: 'Bachelor of Science in Information Technology, Our Lady of Fatima University.',
+    kind: 'education',
   },
   {
-    title: 'Safety first, always',
-    text: 'Thorough preflight checks and sound decision-making, so you feel ready for busy Bay Area airspace, solo flights and cross-countries.',
+    date: '2019',
+    title: 'First job at the airport',
+    text: 'Helping travelers with check-in, ticketing and boarding in San Francisco.',
+    kind: 'ground',
   },
   {
-    title: 'Clear, honest feedback',
-    text: 'Regular progress checks so you always know where you stand on the way to your checkride.',
+    date: 'Mar 2020',
+    title: 'Behind the scenes at SITA',
+    text: 'Five years supporting the airport systems that keep terminals running, and training new team members.',
+    kind: 'ground',
+  },
+  {
+    date: 'Nov 2022',
+    title: 'Instrument rating',
+    text: 'Cleared to fly in the clouds, not just above them.',
+    kind: 'license',
+  },
+  {
+    date: 'Oct 2023',
+    title: 'Became a flight instructor',
+    text: 'Teaching Private and Commercial pilot students at California Airways in Hayward.',
+    kind: 'flying',
+  },
+  {
+    date: 'Mar 2025',
+    title: 'Part 135 captain',
+    text: 'Overwater passenger and cargo flights across the Mariana Islands with Star Marianas Air.',
+    kind: 'flying',
+  },
+  {
+    date: 'Sep 2025',
+    title: 'Commercial pilot, single and multi-engine',
+    text: 'FAA Commercial Pilot certificate, Airplane Single and Multi Engine Land.',
+    kind: 'license',
+  },
+  {
+    date: 'Dec 2025',
+    title: 'FCC radiotelephone permit',
+    text: 'The radio license pilots need for flights that leave the country.',
+    kind: 'license',
+  },
+  {
+    date: 'Sep 2026',
+    title: 'West Valley Flying Club',
+    text: 'Instructing in Palo Alto, and building the Student Pilot Toolkit.',
+    kind: 'flying',
   },
 ]
+
+// "My philosophy" cards.
+export const philosophy: { title: string; text: string }[] = [
+  {
+    title: 'Discipline',
+    text: 'The checklist is not optional. Good habits on the ground are what keep you calm in the air.',
+  },
+  {
+    title: 'Precision',
+    text: 'Fly the numbers, hold the altitude, nail the landing. Small details add up to safe flights.',
+  },
+  {
+    title: 'Responsibility',
+    text: 'Every flight carries people who trust the pilot. I take that seriously, and I teach students to do the same.',
+  },
+  {
+    title: 'Teamwork',
+    text: 'Instructors, controllers, mechanics and dispatchers: nobody flies alone, and good pilots know it.',
+  },
+  {
+    title: 'Continuous learning',
+    text: 'A certificate is a license to keep learning. I still study, still practice and still ask questions.',
+  },
+]
+
+// "Life beyond the cockpit". The section stays hidden while this list is empty.
+// Example: { title: 'Island hopping', text: 'Exploring beaches between flights in Saipan.' }
+export const lifeBeyond: { title: string; text: string }[] = []
 
 export interface ExperienceItem {
   role: string
@@ -109,6 +206,7 @@ export interface License {
 }
 
 // From the Licenses & certifications section of Aira's LinkedIn profile.
+// The About page shows these newest first, sorted by the issued date.
 export const licenses: License[] = [
   {
     name: 'Commercial Pilot License, Airplane Single and Multi Engine Land',

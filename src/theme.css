@@ -2,20 +2,34 @@
   Theme: soft dashboard.
   A light, airy page: content lives on white rounded cards with soft
   shadows (no hard borders), headings are lighter and larger, and controls
-  are pills. Blue #2563eb is the primary color for anything you can click or
-  select; navy stays for text and the logo.
+  are pills. Colors come from the logo: instrument blue for anything you can
+  click or select, navy for text, gold for accents.
   Loaded last so it wins over the older stylesheets.
 */
 
 :root {
-  --brand: #2563eb; /* primary: buttons, selected states, focus */
-  --brand-dark: #1d4ed8; /* primary on hover */
-  --shell: #eceef2; /* page background */
+  /*
+    Logo palette (from public/images/logo.png):
+    navy #011c3b, instrument blue #054f89, sky #328cbf, gold #c18525, light gold #fcdf8c.
+  */
+  --primary: #0a2240; /* navy: headings, text, dark card */
+  --action: #0b5a9c; /* instrument blue: buttons, links, selected */
+  --action-dark: #054f89; /* hover */
+  --accent: #c18525; /* gold: accent lines, active markers, icons */
+  --accent-soft: #fcdf8c; /* light gold: glows */
+  --sky: #328cbf; /* sky blue: light highlights */
+  --navy: #0a2240; /* sky hero and closing banner text */
+  --gold: #c18525;
+  --gold-light: #f0d79a; /* gold on navy backgrounds */
+  --gold-text: #a86f12; /* gold that is dark enough to read on white */
+  --brand: var(--action);
+  --brand-dark: var(--action-dark);
+  --shell: #eef0f3; /* page background */
   --surface: #ffffff; /* cards */
-  --surface-soft: #e2e5eb; /* quiet cards, chips, round buttons */
+  --surface-soft: #e3e6eb; /* quiet cards, chips, round buttons */
   --hairline: #d9dde4;
-  --text: #1c2433;
-  --text-soft: #6b7385;
+  --text: #13243c;
+  --text-soft: #5f6b7d;
   --radius-card: 24px;
   --radius-inner: 16px;
   --shadow-card: 0 1px 2px rgb(16 24 40 / 4%), 0 14px 36px -12px rgb(16 24 40 / 12%);
@@ -32,6 +46,12 @@
 html,
 body {
   background: var(--shell);
+}
+
+/* Full-bleed sections (like the About hero) use 100vw; don't let the scrollbar width cause sideways scrolling. */
+html,
+body {
+  overflow-x: clip;
 }
 
 .page-content {
@@ -55,13 +75,16 @@ body {
   padding: 0 48px;
 }
 
+/* Brand logo image (public/images/logo.png), transparent background. */
 .site-brand-mark {
-  width: 38px;
-  height: 38px;
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
   border: 0;
-  border-radius: 12px;
-  color: var(--accent);
-  background: var(--primary);
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
 }
 
 .site-brand-copy strong {
@@ -109,7 +132,7 @@ body {
   left: 12px;
   height: 2px;
   border-radius: 2px;
-  background: var(--brand);
+  background: var(--accent);
   content: '';
 }
 
@@ -152,7 +175,7 @@ body {
 }
 
 .site-footer-tagline {
-  color: var(--action);
+  color: #a86f12; /* deeper gold so it reads on the light page */
 }
 
 .site-footer-links a {
@@ -201,7 +224,7 @@ h2 em {
 }
 
 .eyebrow-line {
-  background: var(--brand);
+  background: var(--accent);
 }
 
 /* ---------- Buttons: pills ---------- */
@@ -231,7 +254,7 @@ h2 em {
 .site-nav-cta:hover {
   color: #fff;
   background: var(--brand-dark);
-  box-shadow: 0 10px 22px -10px rgb(37 99 235 / 55%);
+  box-shadow: 0 10px 22px -10px rgb(11 90 156 / 55%);
 }
 
 .button-outline {
@@ -258,8 +281,6 @@ h2 em {
 .support-card,
 .contact-card,
 .contact-side-card,
-.fact-card,
-.value-card,
 .extra-card,
 .license-card,
 .leg-card,
@@ -615,5 +636,142 @@ a.track-card:hover .round-arrow {
 
   :root {
     --radius-card: 20px;
+  }
+}
+
+/* ---------- Shared page look (matches the About page) ---------- */
+
+/* Scroll reveal, added by the v-reveal directive (src/reveal.ts). */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Buttons on the navy sky hero and closing banner */
+.button.button-sky {
+  border: 0;
+  color: var(--navy);
+  background: #fff;
+}
+
+.button.button-sky:hover {
+  color: var(--navy);
+  background: var(--gold-light);
+}
+
+.button.button-glass {
+  border: 1px solid rgb(255 255 255 / 45%);
+  color: #fff;
+  background: rgb(255 255 255 / 6%);
+  backdrop-filter: blur(6px);
+}
+
+.button.button-glass:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 16%);
+}
+
+/* "Scroll down" cue under the hero buttons */
+.sky-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 44px;
+  padding: 0;
+  border: 0;
+  color: rgb(255 255 255 / 80%);
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sky-cue svg {
+  width: 16px;
+  height: 16px;
+  animation: sky-cue-bob 1.8s ease-in-out infinite;
+}
+
+.sky-cue:hover {
+  color: #fff;
+}
+
+@keyframes sky-cue-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Section headings: eyebrow + large title, as on the About page */
+.section-block {
+  margin-top: 96px;
+}
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  margin: 8px 0 0;
+  color: var(--primary);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-cue svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .section-block {
+    margin-top: 72px;
+  }
+
+  /* On phones the cue would sit on the white clouds; the page is clearly scrollable anyway. */
+  .sky-cue {
+    display: none;
+  }
+
+  .section-index {
+    display: none;
+  }
+}
+
+/* Right after the sky hero, the cloud bank already gives breathing room. */
+.sky-hero + .section-block {
+  margin-top: 0;
+}
+
+/* Contact: the form card rises into the bottom of the hero */
+.contact-view .contact-layout {
+  position: relative;
+  z-index: 1;
+  margin-top: -96px;
+}
+
+@media (max-width: 760px) {
+  .contact-view .contact-layout {
+    margin-top: -80px;
   }
 }

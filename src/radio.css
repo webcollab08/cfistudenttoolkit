@@ -2,8 +2,8 @@
 
 .radio-check {
   --rc-atc: #f1f5f9;
-  --rc-pilot: #eff6ff;
-  --rc-pilot-line: #bfdbfe;
+  --rc-pilot: #eef5fa;
+  --rc-pilot-line: #bcd8ea;
 }
 
 .rc-heading-actions {
@@ -161,7 +161,7 @@
   border-left: 4px solid var(--seg);
 }
 
-.seg-1 { --seg: #2563eb; --seg-bg: #dbeafe; }
+.seg-1 { --seg: #0b5a9c; --seg-bg: #dcebf5; }
 .seg-2 { --seg: #0891b2; --seg-bg: #cffafe; }
 .seg-3 { --seg: #7c3aed; --seg-bg: #ede9fe; }
 .seg-4 { --seg: #c2410c; --seg-bg: #ffedd5; }
@@ -286,7 +286,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   color: #1e40af;
-  background: #dbeafe;
+  background: #dcebf5;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -321,7 +321,7 @@
 }
 
 .rc-callout.is-tip {
-  background: #f0f9ff;
+  background: #eef6fa;
 }
 
 .rc-callout p {
@@ -488,7 +488,7 @@
   padding: 12px 14px;
   border-left: 4px solid var(--accent);
   border-radius: 6px;
-  background: #f0f9ff;
+  background: #eef6fa;
 }
 
 .rc-hint {
@@ -533,7 +533,7 @@
   min-height: 44px;
   margin-bottom: 10px;
   padding: 8px 14px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #bcd8ea;
   border-radius: 999px;
   cursor: pointer;
   color: var(--action);
@@ -544,7 +544,7 @@
 }
 
 .rc-reveal:hover {
-  background: #eff6ff;
+  background: #eef5fa;
 }
 
 .rc-reveal svg {
@@ -1155,7 +1155,7 @@
 
 .rc-line.is-scene {
   border-color: #bae6fd;
-  background: #f0f9ff;
+  background: #eef6fa;
 }
 
 .rc-more {
@@ -1188,7 +1188,7 @@
   cursor: pointer;
   color: #fff;
   background: var(--action);
-  box-shadow: 0 8px 20px rgb(37 99 235 / 30%);
+  box-shadow: 0 8px 20px rgb(11 90 156 / 30%);
 }
 
 .rc-mic svg {
@@ -1390,9 +1390,9 @@
 .rc-fastcard {
   margin: 14px 0;
   padding: 14px 16px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #bcd8ea;
   border-radius: 12px;
-  background: #eff6ff;
+  background: #eef5fa;
 }
 
 .rc-fastcard-title {

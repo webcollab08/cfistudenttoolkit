@@ -1,6 +1,6 @@
 /*
   Brand roles: Premium Aviation Minimalism.
-  Primary #0B192C · Action #2563EB · Accent #38BDF8 · Background #F8FAFC
+  Primary #0B192C · Action #0b5a9c · Accent #c18525 · Background #F8FAFC
   Loaded after the page stylesheets so these roles win.
 */
 
@@ -42,9 +42,9 @@
 }
 
 .button-outline:hover {
-  border-color: #93c5fd;
+  border-color: #8fbedd;
   color: var(--action-dark);
-  background: #eff6ff;
+  background: #eef5fa;
 }
 
 .button-quiet {
@@ -52,7 +52,7 @@
 }
 
 .button-quiet:hover {
-  background: #eff6ff;
+  background: #eef5fa;
 }
 
 button:focus-visible,
@@ -192,7 +192,7 @@ h3 {
 .contact-side-card:not(.is-quiet) {
   border-color: #1b2c44;
   background:
-    radial-gradient(circle at 100% 0, rgb(56 189 248 / 16%), transparent 55%),
+    radial-gradient(circle at 100% 0, rgb(50 140 191 / 16%), transparent 55%),
     var(--primary);
 }
 
@@ -234,7 +234,7 @@ h3 {
 
 .message-mark {
   color: var(--action);
-  background: #dbeafe;
+  background: #dcebf5;
 }
 
 /* Links. */
@@ -271,15 +271,15 @@ h3 {
 /* Placeholders the owner still needs to fill in. */
 .placeholder,
 .to-add {
-  border-color: #93c5fd;
+  border-color: #8fbedd;
   color: var(--action-dark);
-  background: #eff6ff;
+  background: #eef5fa;
 }
 
 .concept-banner {
-  border-color: #93c5fd;
-  color: #1e3a8a;
-  background: #eff6ff;
+  border-color: #8fbedd;
+  color: #0a2240;
+  background: #eef5fa;
 }
 
 .concept-banner span {
@@ -290,7 +290,7 @@ h3 {
 .preview-note {
   border-left-color: var(--accent);
   color: #475569 !important;
-  background: #f0f9ff;
+  background: #eef6fa;
 }
 
 /* Errors stay red so they are never mistaken for brand color. */

@@ -2,7 +2,9 @@
 import { ArrowRight, ArrowDown, ArrowUpRight, Check, Plus, PlaneTakeoff, RadioTower, Route, BookOpen, GraduationCap, Info } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import SkyHero from '../components/SkyHero.vue'
 import SupportCard from '../components/SupportCard.vue'
+import { prefersReducedMotion, vReveal } from '../reveal'
 import { useBooking } from '../booking'
 import { radioCheck } from '../data/radioCheck'
 import { progress } from '../stores/progress'
@@ -42,50 +44,46 @@ function toggleVote() {
 }
 
 function scrollToSupport() {
-  document.getElementById('support')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.getElementById('support')?.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: 'start',
+  })
 }
 </script>
 
 <template>
   <section class="view home-view">
-    <div class="hero-row">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-line"></span> THE STUDENT PILOT TOOLKIT</p>
-        <h1>Confidence<br /><em>before takeoff.</em></h1>
-        <p class="hero-copy">
-          Master radio communications, practice traffic patterns and prepare for your next flight
-          lesson at your own pace.
-        </p>
-        <div class="hero-actions">
-          <RouterLink to="/toolkit" class="button button-dark">
-            Start free training <ArrowRight aria-hidden="true" />
-          </RouterLink>
-          <button type="button" class="button button-outline" @click="openBooking('intro')">
-            Book a lesson
-          </button>
-          <button type="button" class="button button-quiet" @click="scrollToSupport">
-            Support the toolkit <ArrowDown aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-      <div class="hero-stamp" aria-label="Study, reflect, repeat">
-        <span class="stamp-top">STUDY</span>
-        <span class="stamp-symbol"><PlaneTakeoff aria-hidden="true" /></span>
-        <span class="stamp-bottom">REPEAT</span>
-      </div>
-    </div>
+    <SkyHero>
+      <template #eyebrow><PlaneTakeoff aria-hidden="true" /> The Student Pilot Toolkit</template>
+      <template #title>Confidence<br /><em>before takeoff.</em></template>
+      Master radio communications, practice traffic patterns and prepare for your next flight
+      lesson at your own pace.
+      <template #actions>
+        <RouterLink to="/toolkit" class="button button-sky">
+          Start free training <ArrowRight aria-hidden="true" />
+        </RouterLink>
+        <button type="button" class="button button-glass" @click="openBooking('intro')">
+          Book a lesson
+        </button>
+      </template>
+      <template #after>
+        <button type="button" class="sky-cue" @click="scrollToSupport">
+          Support the toolkit <ArrowDown aria-hidden="true" />
+        </button>
+      </template>
+    </SkyHero>
 
     <section class="section-block">
-      <div class="section-heading">
+      <div v-reveal class="section-heading">
         <div>
-          <p class="eyebrow">YOUR VIRTUAL FLIGHT TRAINING TOOLKIT</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR VIRTUAL FLIGHT TRAINING TOOLKIT</p>
           <h2>Where would you like to start?</h2>
         </div>
         <span class="section-index">01 — 04</span>
       </div>
 
       <div class="feature-grid">
-        <RouterLink to="/radio" class="feature-card">
+        <RouterLink v-reveal to="/radio" class="feature-card">
           <div class="track-card-top">
             <span class="track-number">FREE</span>
             <span class="round-arrow"><ArrowUpRight aria-hidden="true" /></span>
@@ -100,7 +98,7 @@ function scrollToSupport() {
           <span class="feature-link">Start practicing <ArrowRight aria-hidden="true" /></span>
         </RouterLink>
 
-        <RouterLink to="/pattern" class="feature-card">
+        <RouterLink v-reveal="80" to="/pattern" class="feature-card">
           <div class="track-card-top">
             <span class="track-number">FREE</span>
             <span class="round-arrow"><ArrowUpRight aria-hidden="true" /></span>
@@ -117,7 +115,7 @@ function scrollToSupport() {
           <span class="feature-link">Explore trainer <ArrowRight aria-hidden="true" /></span>
         </RouterLink>
 
-        <div class="feature-card is-soon">
+        <div v-reveal="160" class="feature-card is-soon">
           <div class="track-card-top">
             <span class="track-number">IN THE WORKS</span>
           </div>
@@ -139,7 +137,7 @@ function scrollToSupport() {
           </span>
         </div>
 
-        <button type="button" class="feature-card is-coaching" @click="openBooking('coaching')">
+        <button v-reveal="240" type="button" class="feature-card is-coaching" @click="openBooking('coaching')">
           <div class="track-card-top">
             <span class="track-number">ONE-ON-ONE</span>
             <span class="round-arrow"><ArrowUpRight aria-hidden="true" /></span>
@@ -152,7 +150,7 @@ function scrollToSupport() {
       </div>
     </section>
 
-    <section class="bottom-grid">
+    <section v-reveal class="bottom-grid">
       <div class="continue-card">
         <div class="continue-icon"><ArrowUpRight aria-hidden="true" /></div>
         <div class="continue-copy">
@@ -181,7 +179,7 @@ function scrollToSupport() {
       </aside>
     </section>
 
-    <SupportCard />
+    <SupportCard v-reveal />
 
   </section>
 </template>

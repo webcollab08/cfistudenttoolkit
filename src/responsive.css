@@ -4,13 +4,6 @@
   - Touch screens: no hover "lift" that sticks after a tap.
 */
 
-/* Tablets: keep three short cards side by side before stacking. */
-@media (min-width: 641px) and (max-width: 900px) {
-  .value-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* Long dialogs scroll inside short screens. */
 .booking-dialog {
   overflow-y: auto;
@@ -162,12 +155,5 @@
 
   .site-brand-copy small {
     font-size: 10px;
-  }
-}
-
-/* Phones and small tablets: drop the About photo so the story comes first. */
-@media (max-width: 760px) {
-  .about-photo {
-    display: none;
   }
 }

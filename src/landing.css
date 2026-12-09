@@ -7,10 +7,10 @@
   gap: 6px 10px;
   margin: -20px 0 34px;
   padding: 9px 13px;
-  border: 1px dashed #8CD8F9;
+  border: 1px dashed #8fc3e0;
   border-radius: 9px;
   color: #426F90;
-  background: #E8F7FE;
+  background: #e8f3f9;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -64,7 +64,7 @@
 a.feature-card:hover,
 button.feature-card:hover {
   transform: translateY(-3px);
-  border-color: #A6CAFA;
+  border-color: #a5c9e2;
   box-shadow: 0 12px 26px rgb(14 33 58 / 7%);
 }
 
@@ -85,7 +85,7 @@ button.feature-card {
 
 .feature-card.is-coaching {
   border-color: #142E50;
-  color: #D7E7FD;
+  color: #d8e8f3;
   background: #0D1E34;
 }
 
@@ -122,7 +122,7 @@ button.feature-card {
 }
 
 .ground-icon {
-  color: #0B9AD8;
+  color: #328cbf;
   background: #CDEEFC;
   font-size: 22px;
   letter-spacing: 0;
@@ -167,8 +167,8 @@ button.feature-card {
 
 .feature-link {
   padding-top: 11px;
-  border-top: 1px solid #D3E5FD;
-  color: #123FA0;
+  border-top: 1px solid #d4e6f2;
+  color: #054f89;
   font-size: 13px;
   font-weight: 700;
 }
@@ -187,10 +187,10 @@ button.feature-card {
   align-self: flex-start;
   margin-bottom: 12px;
   padding: 6px 11px;
-  border: 1px solid #8CD8F9;
+  border: 1px solid #8fc3e0;
   border-radius: 20px;
   cursor: pointer;
-  color: #0B9AD8;
+  color: #328cbf;
   background: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
@@ -198,13 +198,13 @@ button.feature-card {
 }
 
 .vote-button:hover {
-  background: #D9F2FD;
+  background: #dbecf6;
 }
 
 .vote-button.is-on {
   border-color: #B5C2D6;
   color: var(--green);
-  background: #DAE9FD;
+  background: #dae9f4;
 }
 
 /* Support */
@@ -219,7 +219,7 @@ button.feature-card {
   border: 1px solid #D8DEE7;
   border-radius: 16px;
   background:
-    radial-gradient(circle at 0 0, rgb(80 196 246 / 10%), transparent 46%),
+    radial-gradient(circle at 0 0, rgb(50 140 191 / 10%), transparent 46%),
     #FFFFFF;
 }
 
@@ -270,7 +270,7 @@ button.feature-card {
   margin-bottom: 14px;
   padding: 3px;
   border-radius: 8px;
-  background: #D7E7FD;
+  background: #d8e8f3;
 }
 
 .frequency-toggle button {
@@ -342,7 +342,7 @@ button.feature-card {
 }
 
 .custom-amount:focus-within {
-  outline: 3px solid #50C4F6;
+  outline: 3px solid #328cbf;
   outline-offset: 2px;
 }
 
@@ -393,9 +393,9 @@ button.feature-card {
 
 .preview-note {
   padding: 8px 11px;
-  border-left: 2px solid #8CD8F9;
+  border-left: 2px solid #8fc3e0;
   color: #557F9D !important;
-  background: #E8F7FE;
+  background: #e8f3f9;
   font-size: 13px !important;
 }
 
@@ -458,7 +458,7 @@ button.feature-card {
   flex: 0 0 auto;
   place-items: center;
   padding: 0;
-  border: 1px solid #C6DDFC;
+  border: 1px solid #c7deed;
   border-radius: 50%;
   cursor: pointer;
   color: #627188;
@@ -488,7 +488,7 @@ button.feature-card {
 .booking-steps span {
   height: 3px;
   border-radius: 3px;
-  background: #CFE3FC;
+  background: #d0e4f1;
   transition: background 200ms ease;
 }
 
@@ -539,7 +539,7 @@ button.feature-card {
 .topic-chip.is-on {
   border-color: var(--green);
   color: var(--green-dark);
-  background: #DAE9FD;
+  background: #dae9f4;
 }
 
 .session-list {
@@ -585,8 +585,8 @@ button.feature-card {
   margin-left: 6px;
   padding: 2px 7px;
   border-radius: 20px;
-  color: #0B9AD8;
-  background: #D9F2FD;
+  color: #328cbf;
+  background: #dbecf6;
   font-size: 12px;
   font-weight: 700;
 }
@@ -640,7 +640,7 @@ button.feature-card {
 .field input:focus,
 .field textarea:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgb(16 58 147 / 14%);
+  box-shadow: 0 0 0 3px rgb(5 79 137 / 14%);
 }
 
 .booking-summary {

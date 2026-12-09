@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   color: #fff;
   background: var(--action);
-  box-shadow: 0 10px 28px rgb(37 99 235 / 30%);
+  box-shadow: 0 10px 28px rgb(11 90 156 / 30%);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -187,8 +187,8 @@ onBeforeUnmount(() => {
     background: var(--action-dark);
     color: #fff;
     box-shadow:
-      0 0 0 6px rgb(37 99 235 / 22%),
-      0 14px 32px rgb(37 99 235 / 40%);
+      0 0 0 6px rgb(11 90 156 / 22%),
+      0 14px 32px rgb(11 90 156 / 40%);
     transform: translateY(-3px);
   }
 
@@ -289,11 +289,11 @@ onBeforeUnmount(() => {
 @keyframes pulse {
   0% {
     opacity: 0.7;
-    box-shadow: 0 0 0 0 rgb(37 99 235 / 60%);
+    box-shadow: 0 0 0 0 rgb(11 90 156 / 60%);
   }
   100% {
     opacity: 0;
-    box-shadow: 0 0 0 18px rgb(37 99 235 / 0%);
+    box-shadow: 0 0 0 18px rgb(11 90 156 / 0%);
   }
 }
 

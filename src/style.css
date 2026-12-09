@@ -1,9 +1,9 @@
 :root {
   /* Brand: Premium Aviation Minimalism */
   --primary: #0b192c;
-  --action: #2563eb;
-  --action-dark: #1d4ed8;
-  --accent: #38bdf8;
+  --action: #0b5a9c;
+  --action-dark: #054f89;
+  --accent: #c18525;
   --bg: #f8fafc;
   --font-heading: 'Manrope', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -17,7 +17,7 @@
   --line: #e2e8f0;
   --green: var(--action);
   --green-dark: var(--action-dark);
-  --mint: #dbeafe;
+  --mint: #dcebf5;
   --orange: var(--accent);
 
   font-family: var(--font-body);
@@ -63,7 +63,7 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #50C4F6;
+  outline: 3px solid #328cbf;
   outline-offset: 3px;
 }
 
@@ -259,7 +259,7 @@ h3 em {
 
 .track-card:hover {
   transform: translateY(-3px);
-  border-color: #A6CAFA;
+  border-color: #a5c9e2;
   box-shadow: 0 12px 26px rgb(14 33 58 / 7%);
 }
 
@@ -279,7 +279,7 @@ h3 em {
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 1px solid #C6DDFC;
+  border: 1px solid #c7deed;
   border-radius: 50%;
   color: #4C6283;
   font-size: 17px;
@@ -306,7 +306,7 @@ h3 em {
   place-items: center;
   background:
     radial-gradient(ellipse at center, rgb(255 255 255 / 55%), transparent 58%),
-    #D7E7FD;
+    #d8e8f3;
 }
 
 .radio-ring {
@@ -359,7 +359,7 @@ h3 em {
 .pattern-art {
   display: grid;
   place-items: center;
-  background: #DAE9FD;
+  background: #dae9f4;
 }
 
 .pattern-art svg {
@@ -431,7 +431,7 @@ h3 em {
   gap: 14px;
   margin-top: 18px;
   padding-top: 12px;
-  border-top: 1px solid #D3E5FD;
+  border-top: 1px solid #d4e6f2;
   color: #7C8A9F;
   font-family: var(--mono);
   font-size: 11px;
@@ -443,7 +443,7 @@ h3 em {
   height: 3px;
   overflow: hidden;
   border-radius: 5px;
-  background: #CFE3FC;
+  background: #d0e4f1;
 }
 
 .mini-progress span {
@@ -484,7 +484,7 @@ h3 em {
   place-items: center;
   border-radius: 10px;
   color: #103A94;
-  background: #DAE9FD;
+  background: #dae9f4;
   font-size: 20px;
 }
 
@@ -516,7 +516,7 @@ h3 em {
   flex: 0 0 auto;
   margin-left: auto;
   padding-left: 14px;
-  color: #123FA0;
+  color: #054f89;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -538,9 +538,9 @@ h3 em {
   height: 23px;
   flex: 0 0 23px;
   place-items: center;
-  border: 1px solid #8CD8F9;
+  border: 1px solid #8fc3e0;
   border-radius: 50%;
-  color: #0B9AD8;
+  color: #328cbf;
   font-family: var(--font-heading);
   font-size: 17px;
 }
@@ -671,8 +671,8 @@ h3 em {
 }
 
 .lesson-choice.is-current {
-  border-color: #CCE1FC;
-  background: #E5F0FE;
+  border-color: #cde2f0;
+  background: #e5f0f8;
 }
 
 .lesson-choice-number {
@@ -773,7 +773,7 @@ h3 em {
 .lesson-divider,
 .leg-divider {
   height: 1px;
-  background: #D3E5FD;
+  background: #d4e6f2;
 }
 
 .lesson-points {
@@ -889,7 +889,7 @@ h3 em {
 }
 
 .button-outline:hover {
-  background: #E3EFFE;
+  background: #e3eff7;
 }
 
 .completed-label {
@@ -1173,7 +1173,7 @@ h3 em {
 .airport-option.is-selected {
   border-color: #B9D6FB;
   color: #4B586C;
-  background: #E3EFFE;
+  background: #e3eff7;
 }
 
 .airport-option.is-selected strong {
@@ -1389,7 +1389,7 @@ h3 em {
   margin-bottom: 15px;
   padding: 12px;
   border-radius: 7px;
-  background: #E3EFFE;
+  background: #e3eff7;
 }
 
 .reflection-box .panel-eyebrow {
@@ -1471,7 +1471,7 @@ h3 em {
 .leg-step.is-current {
   border-color: #A3B1C7;
   color: #113B97;
-  background: #E3EFFE;
+  background: #e3eff7;
 }
 
 .leg-step.is-reviewed .step-index {

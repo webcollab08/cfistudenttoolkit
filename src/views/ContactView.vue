@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ArrowRight, Plane, ShieldCheck } from '@lucide/vue'
+import { ArrowRight, Mail, Plane, ShieldCheck } from '@lucide/vue'
 import { computed, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import SkyHero from '../components/SkyHero.vue'
 import TurnstileWidget from '../components/TurnstileWidget.vue'
 import { useBooking } from '../booking'
 import { contactRoles, contactTopics, type ContactTopicId } from '../data/offers'
+import { vReveal } from '../reveal'
 import { turnstileSiteKey } from '../turnstile'
 
 // Handled by netlify/functions/contact.mjs, which checks the Turnstile token with
@@ -129,16 +131,14 @@ function startOver() {
 
 <template>
   <section class="view contact-view">
-    <div class="page-hero">
-      <p class="eyebrow"><span class="eyebrow-line"></span> CONTACT</p>
-      <h1>We'd love to <em>hear from you.</em></h1>
-      <p class="hero-copy">
-        Questions about training, feedback on the toolkit or just want to say hi? Send a note and
-        Aira will get back to you.
-      </p>
-    </div>
+    <SkyHero size="compact">
+      <template #eyebrow><Mail aria-hidden="true" /> Contact</template>
+      <template #title>We'd love to <em>hear from you.</em></template>
+      Questions about training, feedback on the toolkit or just want to say hi? Send a note and
+      Aira will get back to you.
+    </SkyHero>
 
-    <div class="contact-layout">
+    <div v-reveal class="contact-layout">
       <div class="contact-card">
         <Transition name="swap" mode="out-in">
           <div v-if="status === 'sent'" key="sent" class="support-message" role="status">

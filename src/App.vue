@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, Menu as MenuIcon, PlaneTakeoff, X } from '@lucide/vue'
+import { ArrowLeft, Menu as MenuIcon, X } from '@lucide/vue'
 import { provide, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import BookingDialog from './components/BookingDialog.vue'
@@ -45,9 +45,7 @@ watch(
     <header class="site-header">
       <div class="site-header-inner">
         <RouterLink class="site-brand" to="/" aria-label="CFI Aira home. Confidence before takeoff.">
-          <span class="site-brand-mark" aria-hidden="true">
-            <PlaneTakeoff />
-          </span>
+          <img class="site-brand-mark" src="/images/logo.png" alt="" width="48" height="48" />
           <span class="site-brand-copy">
             <strong>CFI AIRA</strong>
             <small>STUDENT PILOT TOOLKIT</small>

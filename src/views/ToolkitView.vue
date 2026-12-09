@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { ArrowUpRight, PlaneTakeoff, RadioTower, Info } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight, PlaneTakeoff, RadioTower, Info } from '@lucide/vue'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import SkyBanner from '../components/SkyBanner.vue'
+import SkyHero from '../components/SkyHero.vue'
+import { useBooking } from '../booking'
+import { vReveal } from '../reveal'
 import { radioCheck } from '../data/radioCheck'
 import { progress } from '../stores/progress'
 import { PATTERN_LESSONS, patternLessonsDone } from '../pattern/progress'
 
+const openBooking = useBooking()
 const radioLessons = radioCheck.lessons
 const radioDone = computed(
   () => radioLessons.filter((l) => progress.completedRadioLessons.includes(l.id)).length,
@@ -16,33 +21,24 @@ const patternPercent = computed(() => Math.round((patternLessonsDone.value / PAT
 
 <template>
   <section class="view toolkit-view">
-    <div class="hero-row">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-line"></span> FREE PRACTICE TOOLS</p>
-        <h1>Student Pilot <em>Toolkit</em></h1>
-        <p class="hero-copy">
-          Bite-sized practice for the moments before your next lesson. Pick a track and work at
-          your own pace. No sign-up needed, and your progress is saved on this device.
-        </p>
-      </div>
-      <div class="hero-stamp" aria-label="Study, reflect, repeat">
-        <span class="stamp-top">STUDY</span>
-        <span class="stamp-symbol"><PlaneTakeoff aria-hidden="true" /></span>
-        <span class="stamp-bottom">REPEAT</span>
-      </div>
-    </div>
+    <SkyHero size="compact">
+      <template #eyebrow><PlaneTakeoff aria-hidden="true" /> Free practice tools</template>
+      <template #title>Student Pilot <em>Toolkit</em></template>
+      Bite-sized practice for the moments before your next lesson. Pick a track and work at your
+      own pace. No sign-up needed, and your progress is saved on this device.
+    </SkyHero>
 
     <section class="section-block">
-      <div class="section-heading">
+      <div v-reveal class="section-heading">
         <div>
-          <p class="eyebrow">CHOOSE A TRACK</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> CHOOSE A TRACK</p>
           <h2>Where do you want to focus?</h2>
         </div>
         <span class="section-index">01 — 02</span>
       </div>
 
       <div class="track-grid">
-        <RouterLink to="/radio" class="track-card radio-card">
+        <RouterLink v-reveal to="/radio" class="track-card radio-card">
           <div class="track-card-top">
             <span class="track-number">TRACK 01</span>
             <span class="round-arrow"><ArrowUpRight aria-hidden="true" /></span>
@@ -67,7 +63,7 @@ const patternPercent = computed(() => Math.round((patternLessonsDone.value / PAT
           </div>
         </RouterLink>
 
-        <RouterLink to="/pattern" class="track-card pattern-card">
+        <RouterLink v-reveal="100" to="/pattern" class="track-card pattern-card">
           <div class="track-card-top">
             <span class="track-number">TRACK 02</span>
             <span class="round-arrow"><ArrowUpRight aria-hidden="true" /></span>
@@ -103,7 +99,7 @@ const patternPercent = computed(() => Math.round((patternLessonsDone.value / PAT
       </div>
     </section>
 
-    <aside class="reminder-card toolkit-reminder">
+    <aside v-reveal class="reminder-card toolkit-reminder">
       <div class="reminder-mark"><Info aria-hidden="true" /></div>
       <div>
         <p class="eyebrow">A QUICK REMINDER</p>
@@ -113,5 +109,16 @@ const patternPercent = computed(() => Math.round((patternLessonsDone.value / PAT
         </p>
       </div>
     </aside>
+
+    <SkyBanner>
+      <template #title>Practice on the ground.<br /><em>Fly with confidence.</em></template>
+      Want a real instructor in your corner? Start with a free 30-minute intro chat.
+      <template #actions>
+        <button type="button" class="button button-sky" @click="openBooking('intro')">
+          Book a free intro chat <ArrowRight aria-hidden="true" />
+        </button>
+        <RouterLink to="/contact" class="button button-glass">Ask a question</RouterLink>
+      </template>
+    </SkyBanner>
   </section>
 </template>
