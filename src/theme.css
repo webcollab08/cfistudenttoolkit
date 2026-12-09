@@ -9,19 +9,21 @@
 
 :root {
   /*
-    Logo palette (from public/images/logo.png):
-    navy #011c3b, instrument blue #054f89, sky #328cbf, gold #c18525, light gold #fcdf8c.
+    Brand palette:
+    Midnight Navy #062b53, Aviation Blue #075a96, Sky Blue #1686bd,
+    Champagne Gold #ebc46d, Warm Amber Gold #d49a26, Soft Golden Yellow #ffd477, Pure White #ffffff.
+    Derived shades: #054a7b (Aviation Blue hover), #946a12 (amber dark enough for text on white).
   */
-  --primary: #0a2240; /* navy: headings, text, dark card */
-  --action: #0b5a9c; /* instrument blue: buttons, links, selected */
-  --action-dark: #054f89; /* hover */
-  --accent: #c18525; /* gold: accent lines, active markers, icons */
-  --accent-soft: #fcdf8c; /* light gold: glows */
-  --sky: #328cbf; /* sky blue: light highlights */
-  --navy: #0a2240; /* sky hero and closing banner text */
-  --gold: #c18525;
-  --gold-light: #f0d79a; /* gold on navy backgrounds */
-  --gold-text: #a86f12; /* gold that is dark enough to read on white */
+  --primary: #062b53; /* navy: headings, text, dark card */
+  --action: #075a96; /* instrument blue: buttons, links, selected */
+  --action-dark: #054a7b; /* hover */
+  --accent: #d49a26; /* gold: accent lines, active markers, icons */
+  --accent-soft: #ffd477; /* light gold: glows */
+  --sky: #1686bd; /* sky blue: light highlights */
+  --navy: #062b53; /* sky hero and closing banner text */
+  --gold: #d49a26;
+  --gold-light: #ebc46d; /* gold on navy backgrounds */
+  --gold-text: #946a12; /* gold that is dark enough to read on white */
   --brand: var(--action);
   --brand-dark: var(--action-dark);
   --shell: #eef0f3; /* page background */
@@ -175,7 +177,7 @@ body {
 }
 
 .site-footer-tagline {
-  color: #a86f12; /* deeper gold so it reads on the light page */
+  color: #946a12; /* deeper gold so it reads on the light page */
 }
 
 .site-footer-links a {
@@ -254,7 +256,7 @@ h2 em {
 .site-nav-cta:hover {
   color: #fff;
   background: var(--brand-dark);
-  box-shadow: 0 10px 22px -10px rgb(11 90 156 / 55%);
+  box-shadow: 0 10px 22px -10px rgb(7 90 150 / 55%);
 }
 
 .button-outline {

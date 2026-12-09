@@ -161,7 +161,7 @@
   border-left: 4px solid var(--seg);
 }
 
-.seg-1 { --seg: #0b5a9c; --seg-bg: #dcebf5; }
+.seg-1 { --seg: #075a96; --seg-bg: #dcebf5; }
 .seg-2 { --seg: #0891b2; --seg-bg: #cffafe; }
 .seg-3 { --seg: #7c3aed; --seg-bg: #ede9fe; }
 .seg-4 { --seg: #c2410c; --seg-bg: #ffedd5; }
@@ -1188,7 +1188,7 @@
   cursor: pointer;
   color: #fff;
   background: var(--action);
-  box-shadow: 0 8px 20px rgb(11 90 156 / 30%);
+  box-shadow: 0 8px 20px rgb(7 90 150 / 30%);
 }
 
 .rc-mic svg {

@@ -114,7 +114,7 @@
 
 .site-nav-cta {
   margin-left: 10px;
-  border-color: #328cbf;
+  border-color: #1686bd;
   color: #0D1E34;
   background: var(--orange);
   white-space: nowrap;
@@ -215,7 +215,7 @@
 .to-add {
   border: 1px dashed #8fc3e0;
   border-radius: 8px;
-  color: #328cbf;
+  color: #1686bd;
   background: #e8f3f9;
   font-style: italic;
 }
@@ -274,7 +274,7 @@
 
 .field select:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgb(5 79 137 / 14%);
+  box-shadow: 0 0 0 3px rgb(5 74 123 / 14%);
 }
 
 .field input[aria-invalid='true'],
@@ -315,7 +315,7 @@ label.topic-chip input {
 }
 
 label.topic-chip:focus-within {
-  outline: 3px solid #328cbf;
+  outline: 3px solid #1686bd;
   outline-offset: 2px;
 }
 
@@ -451,7 +451,7 @@ label.topic-chip:focus-within {
 .back-link {
   display: inline-flex;
   margin: -24px 0 22px;
-  color: #054f89;
+  color: #054a7b;
   font-size: 15px;
   font-weight: 700;
 }

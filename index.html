@@ -7,7 +7,7 @@
       name="description"
       content="Confidence before takeoff. Free radio and traffic pattern practice for student pilots, by CFI Aira."
     />
-    <meta name="theme-color" content="#0a2240" />
+    <meta name="theme-color" content="#062b53" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,7 +23,7 @@
     <style>
       /*
         Welcome screen: shown while the app loads, then faded out by main.ts.
-        Colors come from the logo (navy #0a2240, blue #0b5a9c, gold #c18525).
+        Colors come from the logo (navy #062b53, blue #075a96, gold #d49a26).
         The full welcome plays once per visit (per browser tab session);
         after that a returning page gets the quick version (.is-quick).
       */
@@ -36,8 +36,8 @@
         padding: 24px;
         overflow: hidden;
         background:
-          radial-gradient(60% 50% at 50% 0%, rgb(11 90 156 / 14%), transparent 70%),
-          radial-gradient(50% 40% at 50% 100%, rgb(193 133 37 / 16%), transparent 70%),
+          radial-gradient(60% 50% at 50% 0%, rgb(7 90 150 / 14%), transparent 70%),
+          radial-gradient(50% 40% at 50% 100%, rgb(212 154 38 / 16%), transparent 70%),
           #eef0f3;
         transition: opacity 0.5s ease, visibility 0.5s ease;
       }
@@ -68,7 +68,7 @@
         position: absolute;
         inset: 6%;
         border-radius: 50%;
-        background: radial-gradient(circle, rgb(252 223 140 / 60%), rgb(193 133 37 / 18%) 45%, rgb(193 133 37 / 0%) 70%);
+        background: radial-gradient(circle, rgb(255 212 119 / 60%), rgb(212 154 38 / 18%) 45%, rgb(212 154 38 / 0%) 70%);
         animation: welcome-glow 2.4s ease-in-out infinite;
       }
       .welcome-logo img {
@@ -76,7 +76,7 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 10px 20px rgb(10 34 64 / 22%));
+        filter: drop-shadow(0 10px 20px rgb(6 43 83 / 22%));
         animation:
           welcome-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
           welcome-float 3s ease-in-out 0.8s infinite;
@@ -89,7 +89,7 @@
       }
       .welcome-eyebrow {
         margin: 0;
-        color: #a86f12;
+        color: #946a12;
         font: 700 12px/1 'Inter', system-ui, sans-serif;
         letter-spacing: 0.22em;
         text-transform: uppercase;
@@ -97,14 +97,14 @@
       }
       .welcome-name {
         margin: 10px 0 0;
-        color: #0a2240;
+        color: #062b53;
         font: 800 clamp(30px, 7vw, 44px)/1 'Manrope', system-ui, sans-serif;
         letter-spacing: 0.12em;
         animation-delay: 0.5s;
       }
       .welcome-tagline {
         margin: 12px 0 0;
-        color: #0b5a9c;
+        color: #075a96;
         font: 600 clamp(16px, 3.8vw, 20px)/1.3 'Manrope', system-ui, sans-serif;
         animation-delay: 0.65s;
       }
@@ -115,7 +115,7 @@
         margin-top: 28px;
         overflow: hidden;
         border-radius: 4px;
-        background: rgb(11 90 156 / 15%);
+        background: rgb(7 90 150 / 15%);
         animation-delay: 0.8s;
       }
       .welcome-bar::after {
@@ -124,7 +124,7 @@
         inset: 0;
         width: 40%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #0b5a9c, #c18525);
+        background: linear-gradient(90deg, #075a96, #d49a26);
         animation: welcome-slide 1.1s ease-in-out infinite;
       }
       /* Quick version for later page loads in the same visit: logo, name and bar. */

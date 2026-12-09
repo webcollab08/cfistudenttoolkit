@@ -30,8 +30,8 @@ const titleId = `sky-banner-${useId()}`
   border-radius: 32px;
   color: rgb(255 255 255 / 85%);
   background:
-    radial-gradient(60% 80% at 85% 0%, rgb(193 133 37 / 35%), transparent 60%),
-    radial-gradient(60% 80% at 0% 100%, rgb(50 140 191 / 40%), transparent 60%),
+    radial-gradient(60% 80% at 85% 0%, rgb(212 154 38 / 35%), transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgb(22 134 189 / 40%), transparent 60%),
     linear-gradient(160deg, #081a33, #0b3a6b);
   box-shadow: var(--shadow-lift);
   text-align: center;

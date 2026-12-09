@@ -111,7 +111,7 @@ onBeforeUnmount(() => {
   width: 260px;
   height: 260px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(252 223 140 / 85%), rgb(193 133 37 / 25%) 40%, transparent 70%);
+  background: radial-gradient(circle, rgb(255 212 119 / 85%), rgb(212 154 38 / 25%) 40%, transparent 70%);
   filter: blur(4px);
   translate: 0 calc(var(--shift, 0px) * 0.15);
 }

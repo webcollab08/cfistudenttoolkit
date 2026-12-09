@@ -122,7 +122,7 @@ button.feature-card {
 }
 
 .ground-icon {
-  color: #328cbf;
+  color: #1686bd;
   background: #CDEEFC;
   font-size: 22px;
   letter-spacing: 0;
@@ -168,7 +168,7 @@ button.feature-card {
 .feature-link {
   padding-top: 11px;
   border-top: 1px solid #d4e6f2;
-  color: #054f89;
+  color: #054a7b;
   font-size: 13px;
   font-weight: 700;
 }
@@ -190,7 +190,7 @@ button.feature-card {
   border: 1px solid #8fc3e0;
   border-radius: 20px;
   cursor: pointer;
-  color: #328cbf;
+  color: #1686bd;
   background: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
@@ -219,7 +219,7 @@ button.feature-card {
   border: 1px solid #D8DEE7;
   border-radius: 16px;
   background:
-    radial-gradient(circle at 0 0, rgb(50 140 191 / 10%), transparent 46%),
+    radial-gradient(circle at 0 0, rgb(22 134 189 / 10%), transparent 46%),
     #FFFFFF;
 }
 
@@ -342,7 +342,7 @@ button.feature-card {
 }
 
 .custom-amount:focus-within {
-  outline: 3px solid #328cbf;
+  outline: 3px solid #1686bd;
   outline-offset: 2px;
 }
 
@@ -585,7 +585,7 @@ button.feature-card {
   margin-left: 6px;
   padding: 2px 7px;
   border-radius: 20px;
-  color: #328cbf;
+  color: #1686bd;
   background: #dbecf6;
   font-size: 12px;
   font-weight: 700;
@@ -640,7 +640,7 @@ button.feature-card {
 .field input:focus,
 .field textarea:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgb(5 79 137 / 14%);
+  box-shadow: 0 0 0 3px rgb(5 74 123 / 14%);
 }
 
 .booking-summary {

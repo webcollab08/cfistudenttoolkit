@@ -1,6 +1,6 @@
 /*
   Brand roles: Premium Aviation Minimalism.
-  Primary #0B192C · Action #0b5a9c · Accent #c18525 · Background #F8FAFC
+  Primary #0B192C · Action #075a96 · Accent #d49a26 · Background #F8FAFC
   Loaded after the page stylesheets so these roles win.
 */
 
@@ -192,7 +192,7 @@ h3 {
 .contact-side-card:not(.is-quiet) {
   border-color: #1b2c44;
   background:
-    radial-gradient(circle at 100% 0, rgb(50 140 191 / 16%), transparent 55%),
+    radial-gradient(circle at 100% 0, rgb(22 134 189 / 16%), transparent 55%),
     var(--primary);
 }
 
@@ -278,7 +278,7 @@ h3 {
 
 .concept-banner {
   border-color: #8fbedd;
-  color: #0a2240;
+  color: #062b53;
   background: #eef5fa;
 }
 

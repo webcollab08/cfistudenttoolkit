@@ -1,9 +1,9 @@
 :root {
   /* Brand: Premium Aviation Minimalism */
   --primary: #0b192c;
-  --action: #0b5a9c;
-  --action-dark: #054f89;
-  --accent: #c18525;
+  --action: #075a96;
+  --action-dark: #054a7b;
+  --accent: #d49a26;
   --bg: #f8fafc;
   --font-heading: 'Manrope', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -63,7 +63,7 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #328cbf;
+  outline: 3px solid #1686bd;
   outline-offset: 3px;
 }
 
@@ -516,7 +516,7 @@ h3 em {
   flex: 0 0 auto;
   margin-left: auto;
   padding-left: 14px;
-  color: #054f89;
+  color: #054a7b;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -540,7 +540,7 @@ h3 em {
   place-items: center;
   border: 1px solid #8fc3e0;
   border-radius: 50%;
-  color: #328cbf;
+  color: #1686bd;
   font-family: var(--font-heading);
   font-size: 17px;
 }

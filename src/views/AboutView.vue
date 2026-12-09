@@ -444,7 +444,7 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: -14px 14px 14px -14px;
   border-radius: 34px;
-  background: linear-gradient(150deg, var(--gold), rgb(193 133 37 / 12%) 60%);
+  background: linear-gradient(150deg, var(--gold), rgb(212 154 38 / 12%) 60%);
   content: '';
 }
 
@@ -522,8 +522,8 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-card);
   color: #fff;
   background:
-    radial-gradient(circle at 100% 0, rgb(193 133 37 / 30%), transparent 55%),
-    linear-gradient(135deg, var(--navy), #054f89);
+    radial-gradient(circle at 100% 0, rgb(212 154 38 / 30%), transparent 55%),
+    linear-gradient(135deg, var(--navy), #054a7b);
   box-shadow: var(--shadow-lift);
 }
 
@@ -590,8 +590,8 @@ onBeforeUnmount(() => {
   color: #fff;
   background: var(--action);
   box-shadow:
-    0 0 0 6px rgb(11 90 156 / 18%),
-    0 10px 20px rgb(11 90 156 / 35%);
+    0 0 0 6px rgb(7 90 150 / 18%),
+    0 10px 20px rgb(7 90 150 / 35%);
   translate: -50% -50%;
   transition:
     top 0.5s cubic-bezier(0.65, 0, 0.35, 1),
@@ -699,14 +699,14 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  box-shadow: 0 0 0 0 rgb(193 133 37 / 45%);
+  box-shadow: 0 0 0 0 rgb(212 154 38 / 45%);
   content: '';
   animation: ab-waypoint-pulse 2s ease-out infinite;
 }
 
 @keyframes ab-waypoint-pulse {
   to {
-    box-shadow: 0 0 0 14px rgb(193 133 37 / 0%);
+    box-shadow: 0 0 0 14px rgb(212 154 38 / 0%);
   }
 }
 
@@ -744,7 +744,7 @@ onBeforeUnmount(() => {
 
 .ab-milestone-date {
   margin: 0;
-  color: #a86f12;
+  color: #946a12;
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 600;
@@ -818,7 +818,7 @@ onBeforeUnmount(() => {
 
 .ab-license-date {
   margin: 4px 0 0;
-  color: #a86f12;
+  color: #946a12;
   font-family: var(--mono);
   font-size: 13px;
 }
@@ -980,7 +980,7 @@ onBeforeUnmount(() => {
 }
 
 .ab-value:hover {
-  background: linear-gradient(160deg, var(--navy), #054f89);
+  background: linear-gradient(160deg, var(--navy), #054a7b);
   box-shadow: var(--shadow-lift);
   transform: translateY(-4px);
 }
