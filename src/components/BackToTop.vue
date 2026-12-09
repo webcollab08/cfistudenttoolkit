@@ -110,7 +110,8 @@ onBeforeUnmount(() => {
 .back-to-top {
   position: fixed;
   right: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
+  /* Raised to sit above the "Powered by Netlify" badge Netlify places in the bottom-right corner. */
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 64px);
   z-index: 900;
   display: grid;
   width: 56px;
@@ -119,9 +120,9 @@ onBeforeUnmount(() => {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: var(--accent);
-  background: var(--primary);
-  box-shadow: 0 10px 28px rgb(11 25 44 / 28%);
+  color: #fff;
+  background: var(--action);
+  box-shadow: 0 10px 28px rgb(37 99 235 / 30%);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -147,12 +148,12 @@ onBeforeUnmount(() => {
 }
 
 .ring-track {
-  stroke: #1e3350;
+  stroke: rgb(255 255 255 / 25%);
   transition: stroke 0.2s ease;
 }
 
 .ring-fill {
-  stroke: var(--accent);
+  stroke: #fff;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.15s linear, stroke 0.2s ease;
 }
@@ -183,10 +184,10 @@ onBeforeUnmount(() => {
 /* Hover (mouse only, so taps on phones don't leave it stuck) */
 @media (hover: hover) {
   .back-to-top:not(.is-launching):hover {
-    background: var(--action);
+    background: var(--action-dark);
     color: #fff;
     box-shadow:
-      0 0 0 6px rgb(56 189 248 / 18%),
+      0 0 0 6px rgb(37 99 235 / 22%),
       0 14px 32px rgb(37 99 235 / 40%);
     transform: translateY(-3px);
   }
@@ -214,7 +215,7 @@ onBeforeUnmount(() => {
 }
 
 .back-to-top:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--action);
   outline-offset: 4px;
 }
 
@@ -222,7 +223,7 @@ onBeforeUnmount(() => {
 
 .back-to-top.is-launching {
   color: #fff;
-  background: var(--action);
+  background: var(--action-dark);
   animation: button-press 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -288,11 +289,11 @@ onBeforeUnmount(() => {
 @keyframes pulse {
   0% {
     opacity: 0.7;
-    box-shadow: 0 0 0 0 rgb(56 189 248 / 70%);
+    box-shadow: 0 0 0 0 rgb(37 99 235 / 60%);
   }
   100% {
     opacity: 0;
-    box-shadow: 0 0 0 18px rgb(56 189 248 / 0%);
+    box-shadow: 0 0 0 18px rgb(37 99 235 / 0%);
   }
 }
 

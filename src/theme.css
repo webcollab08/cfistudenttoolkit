@@ -1,0 +1,619 @@
+/*
+  Theme: soft dashboard.
+  A light, airy page: content lives on white rounded cards with soft
+  shadows (no hard borders), headings are lighter and larger, and controls
+  are pills. Blue #2563eb is the primary color for anything you can click or
+  select; navy stays for text and the logo.
+  Loaded last so it wins over the older stylesheets.
+*/
+
+:root {
+  --brand: #2563eb; /* primary: buttons, selected states, focus */
+  --brand-dark: #1d4ed8; /* primary on hover */
+  --shell: #eceef2; /* page background */
+  --surface: #ffffff; /* cards */
+  --surface-soft: #e2e5eb; /* quiet cards, chips, round buttons */
+  --hairline: #d9dde4;
+  --text: #1c2433;
+  --text-soft: #6b7385;
+  --radius-card: 24px;
+  --radius-inner: 16px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 4%), 0 14px 36px -12px rgb(16 24 40 / 12%);
+  --shadow-lift: 0 2px 4px rgb(16 24 40 / 5%), 0 22px 44px -14px rgb(16 24 40 / 20%);
+
+  --bg: var(--shell);
+  --paper: var(--shell);
+  --line: var(--hairline);
+  --muted: var(--text-soft);
+  color: var(--text);
+}
+
+:root,
+html,
+body {
+  background: var(--shell);
+}
+
+.page-content {
+  width: min(1180px, 100%);
+  min-height: 0;
+  padding: 40px 48px 56px;
+}
+
+/* ---------- Header: light, centered nav with an underline ---------- */
+
+.site-header {
+  border-bottom: 0;
+  color: var(--text);
+  background: rgb(236 238 242 / 88%);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.site-header-inner {
+  width: min(1180px, 100%);
+  min-height: 76px;
+  padding: 0 48px;
+}
+
+.site-brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--accent);
+  background: var(--primary);
+}
+
+.site-brand-copy strong {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.site-brand-copy small {
+  color: var(--text-soft);
+}
+
+.site-nav {
+  gap: 6px;
+}
+
+.site-nav-link,
+.site-nav-link:hover {
+  background: none;
+}
+
+.site-nav-link {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: 0;
+  color: var(--text-soft);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site-nav-link:hover {
+  color: var(--primary);
+}
+
+.site-nav-link.is-active {
+  color: var(--primary);
+  background: none;
+  box-shadow: none;
+}
+
+.site-nav-link.is-active::after {
+  position: absolute;
+  right: 12px;
+  bottom: 2px;
+  left: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+  content: '';
+}
+
+.site-nav-cta {
+  margin-left: 14px;
+}
+
+.menu-toggle {
+  border: 0;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Footer: same light page, separated by a hairline ---------- */
+
+.site-footer {
+  margin-top: 8px;
+  padding: 36px 0 28px;
+  color: var(--text-soft);
+  background: none;
+}
+
+.site-footer-inner,
+.site-footer-note {
+  width: min(1180px, 100%);
+  padding-right: 48px;
+  padding-left: 48px;
+}
+
+.site-footer-inner {
+  padding-top: 32px;
+  /* Hairline that lines up with the content, not the full padded width. */
+  background: linear-gradient(var(--hairline), var(--hairline)) top center / calc(100% - 96px) 1px no-repeat;
+}
+
+.site-footer-inner strong {
+  color: var(--primary);
+}
+
+.site-footer-tagline {
+  color: var(--action);
+}
+
+.site-footer-links a {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.site-footer-links a:hover {
+  color: var(--action);
+}
+
+.site-footer-note {
+  color: #8a91a1;
+}
+
+.site-footer-note::before {
+  background: var(--hairline);
+}
+
+/* ---------- Type ---------- */
+
+h1 {
+  color: var(--primary);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+h2,
+h3 {
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 em,
+h2 em {
+  font-weight: 500;
+}
+
+.eyebrow {
+  color: var(--text-soft);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow-line {
+  background: var(--brand);
+}
+
+/* ---------- Buttons: pills ---------- */
+
+.button {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button-dark,
+.site-nav-cta {
+  border-color: transparent;
+  color: #fff;
+  background: var(--brand);
+}
+
+.button-dark:hover,
+.site-nav-cta:hover {
+  color: #fff;
+  background: var(--brand-dark);
+  box-shadow: 0 10px 22px -10px rgb(37 99 235 / 55%);
+}
+
+.button-outline {
+  border: 0;
+  color: var(--primary);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.button-outline:hover {
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+}
+
+.button-quiet {
+  color: var(--primary);
+}
+
+/* ---------- Cards: white, rounded, soft shadow, no hard border ---------- */
+
+.feature-card,
+.track-card,
+.continue-card,
+.support-card,
+.contact-card,
+.contact-side-card,
+.fact-card,
+.value-card,
+.extra-card,
+.license-card,
+.leg-card,
+.diagram-card,
+.phrase-card,
+.rc-card,
+.rc-fastcard {
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+a.feature-card,
+button.feature-card,
+a.track-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+a.feature-card:hover,
+button.feature-card:hover,
+a.track-card:hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-3px);
+}
+
+/* Quiet, inset-looking cards (like a muted promo tile). */
+.feature-card.is-soon,
+.reminder-card,
+.contact-side-card.is-quiet,
+.rc-tip-card {
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 55%);
+}
+
+/* The dark card keeps navy, with softer corners. */
+.feature-card.is-coaching,
+.contact-side-card:not(.is-quiet) {
+  border: 0;
+  background: var(--primary);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Text on the dark card stays light. */
+.feature-card.is-coaching h3,
+.contact-side-card:not(.is-quiet) h2,
+.contact-side-card:not(.is-quiet) h3 {
+  color: #fff;
+}
+
+/* Illustrations inside track cards. */
+.track-card .track-visual,
+.track-card [class*='visual'] {
+  border-radius: var(--radius-inner);
+}
+
+/* ---------- Chips, tags and round buttons ---------- */
+
+.track-number {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--surface-soft);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.feature-card.is-coaching .track-number {
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+}
+
+.round-arrow {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--surface-soft);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+a.feature-card:hover .round-arrow,
+button.feature-card:hover .round-arrow,
+a.track-card:hover .round-arrow {
+  color: #fff;
+  background: var(--brand);
+  transform: rotate(45deg);
+}
+
+.feature-card.is-coaching .round-arrow {
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+}
+
+.feature-icon,
+.continue-icon,
+.reminder-mark,
+.message-mark {
+  border: 0;
+  border-radius: 14px;
+}
+
+.vote-button,
+.topic-chip {
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.mini-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.mini-progress span {
+  border-radius: inherit;
+  background: var(--brand);
+}
+
+/* Support card: one-time / monthly switch and amount chips. */
+.frequency-toggle {
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.frequency-toggle button {
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+
+.frequency-toggle button.is-on {
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgb(16 24 40 / 12%);
+}
+
+.amount-chip,
+.custom-amount {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--shell);
+}
+
+.amount-chip {
+  color: var(--primary);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.amount-chip:hover {
+  border-color: transparent;
+  background: var(--surface-soft);
+}
+
+.amount-chip.is-on {
+  border-color: transparent;
+  color: #fff;
+  background: var(--brand);
+}
+
+.custom-amount:focus-within {
+  outline: 0;
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+/* The hero stamp becomes a soft round badge. */
+.hero-stamp {
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Practice pages (Radio Check and friends) ---------- */
+
+/* Big panels become white rounded cards. */
+.rc-settings,
+.lesson-list,
+.lesson-panel,
+.rc-drill,
+.rc-script,
+.rc-fastbox,
+.airport-bar,
+.disclaimer {
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Things nested inside a card sit on the soft grey, with no outline. */
+.lesson-panel .phrase-card,
+.lesson-panel .rc-card,
+.rc-how,
+.rc-reveal,
+.rc-pad,
+.takeaway-box {
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--shell);
+  box-shadow: none;
+}
+
+/* Answer choices: soft pills that lift on hover. */
+.rc-option {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--shell);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.rc-option:hover {
+  border-color: var(--hairline);
+  background: var(--surface);
+}
+
+/* Segmented controls (airport, runway) and chips. */
+.rc-segmented {
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.rc-segmented button,
+.airport-option {
+  border-radius: 999px;
+}
+
+.rc-chip,
+.rc-pill,
+.tool-badge {
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.rc-tail input,
+.rc-search input,
+.rc-atis-field input {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--shell);
+}
+
+.rc-tail input:focus,
+.rc-search input:focus,
+.rc-atis-field input:focus {
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+/* Lesson list: clear rows; the current lesson is a soft grey block instead of a blue box. */
+.lesson-choice {
+  border: 0;
+  border-radius: 14px;
+  background: none;
+}
+
+.lesson-choice:hover {
+  background: var(--shell);
+}
+
+.lesson-choice.is-current {
+  border: 0;
+  background: var(--surface-soft);
+}
+
+/* "You say" box and example lines: soft rounded boxes, no outline. */
+.rc-seg,
+.rc-line {
+  border: 0;
+  border-radius: var(--radius-inner);
+}
+
+.rc-word {
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--shell);
+}
+
+/* Traffic Pattern Trainer: round its outer panel to match the cards (not in full screen). */
+.ptn-app:not(.fsmode) {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Form fields ---------- */
+
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--shell);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+/* ---------- Phones and small tablets ---------- */
+
+@media (max-width: 760px) {
+  .site-header-inner {
+    min-height: 64px;
+    padding: 10px 20px;
+  }
+
+  .page-content {
+    padding: 28px 20px 40px;
+  }
+
+  .site-footer-inner,
+  .site-footer-note {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .site-footer-inner {
+    background-size: calc(100% - 40px) 1px;
+  }
+
+  .site-nav-link.is-active::after {
+    display: none;
+  }
+
+  .site-nav-link.is-active {
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  :root {
+    --radius-card: 20px;
+  }
+}

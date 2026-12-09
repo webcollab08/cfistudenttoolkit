@@ -7,6 +7,7 @@ import './site.css'
 import './brand.css'
 import './radio.css'
 import './responsive.css'
+import './theme.css'
 
 createApp(App).use(router).mount('#app')
 
