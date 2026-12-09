@@ -131,7 +131,7 @@ function startOver() {
 
 <template>
   <section class="view contact-view">
-    <SkyHero size="compact">
+    <SkyHero>
       <template #eyebrow><Mail aria-hidden="true" /> Contact</template>
       <template #title>We'd love to <em>hear from you.</em></template>
       Questions about training, feedback on the toolkit or just want to say hi? Send a note and

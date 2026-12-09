@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   Users,
 } from '@lucide/vue'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useBooking } from '../booking'
 import SkyBanner from '../components/SkyBanner.vue'
@@ -52,18 +52,53 @@ const licensesNewestFirst = [...licenses].sort((a, b) => issuedTime(b.issued) - 
 
 const reduceMotion = prefersReducedMotion()
 
-// The timeline's flight path fills as you scroll.
+// Point-to-point timeline: the plane flies from waypoint to waypoint as you scroll,
+// one hop at a time, so it never skips a point even if you scroll quickly.
+// The route fills in only up to the waypoint it has reached.
+const HOP_MS = 520 // matches the .ab-path-plane transition
 const timeline = ref<HTMLElement | null>(null)
-const timelineProgress = ref(0)
+const centers = ref<number[]>([]) // each waypoint's centre, px from the top of the timeline
+const targetIndex = ref(-1) // furthest waypoint scrolled past
+const activeIndex = ref(-1) // waypoint the plane is on; -1 = still on the ground
 let frame = 0
+let hopTimer = 0
+
+const route = computed(() => {
+  const c = centers.value
+  return {
+    start: c[0] ?? 0,
+    end: c[c.length - 1] ?? 0,
+    plane: c[Math.max(0, activeIndex.value)] ?? 0,
+  }
+})
+
+// Move one waypoint toward the target, wait for the hop to finish, repeat.
+function hop() {
+  hopTimer = 0
+  if (activeIndex.value === targetIndex.value) return
+  activeIndex.value += Math.sign(targetIndex.value - activeIndex.value)
+  hopTimer = window.setTimeout(hop, HOP_MS)
+}
 
 function measure() {
   frame = 0
-  if (timeline.value) {
-    const r = timeline.value.getBoundingClientRect()
-    const mid = window.innerHeight * 0.55
-    timelineProgress.value = Math.min(1, Math.max(0, (mid - r.top) / r.height))
+  const el = timeline.value
+  if (!el) return
+  const top = el.getBoundingClientRect().top
+  centers.value = [...el.querySelectorAll<HTMLElement>('.ab-milestone-dot')].map((dot) => {
+    const r = dot.getBoundingClientRect()
+    return r.top + r.height / 2 - top
+  })
+  const count = centers.value.length
+  if (!count) return
+  if (reduceMotion) {
+    targetIndex.value = activeIndex.value = count - 1
+    return
   }
+  // A waypoint counts as reached once it scrolls above 60% of the screen height.
+  const line = window.innerHeight * 0.6 - top
+  targetIndex.value = centers.value.filter((y) => y <= line).length - 1
+  if (!hopTimer) hop()
 }
 function onScroll() {
   if (!frame) frame = requestAnimationFrame(measure)
@@ -73,19 +108,20 @@ function scrollToJourney() {
   document.getElementById('journey')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
 }
 
+let settle = 0
 onMounted(() => {
-  if (reduceMotion) {
-    timelineProgress.value = 1
-    return
-  }
-  window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll, { passive: true })
+  if (!reduceMotion) window.addEventListener('scroll', onScroll, { passive: true })
   measure()
+  // Cards fade up into place (the timeline also re-measures as each one finishes).
+  settle = window.setTimeout(measure, 1000)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onScroll)
   cancelAnimationFrame(frame)
+  clearTimeout(settle)
+  clearTimeout(hopTimer)
 })
 </script>
 
@@ -157,18 +193,33 @@ onBeforeUnmount(() => {
         <p class="eyebrow">FLIGHT LOG</p>
         <h2 id="milestones-title">Milestones along the way</h2>
       </div>
-      <div ref="timeline" class="ab-timeline" :style="{ '--progress': timelineProgress }">
+      <div
+        ref="timeline"
+        class="ab-timeline"
+        @animationend="onScroll"
+        :style="{
+          '--route-start': `${route.start}px`,
+          '--route-end': `${route.end}px`,
+          '--plane-y': `${route.plane}px`,
+        }"
+      >
         <div class="ab-path" aria-hidden="true">
           <span class="ab-path-fill"></span>
-          <span class="ab-path-plane"><Plane /></span>
         </div>
+        <span class="ab-path-plane" :class="{ 'is-parked': activeIndex < 0 }" aria-hidden="true">
+          <Plane />
+        </span>
         <ol class="ab-milestones">
           <li
             v-for="(m, i) in milestones"
             :key="m.title"
             v-reveal
             class="ab-milestone"
-            :class="[`is-${m.kind}`, i % 2 ? 'is-right' : 'is-left']"
+            :class="[
+              `is-${m.kind}`,
+              i % 2 ? 'is-right' : 'is-left',
+              { 'is-reached': i <= activeIndex, 'is-current': i === activeIndex },
+            ]"
           >
             <span class="ab-milestone-dot" aria-hidden="true">
               <component :is="milestoneIcons[m.kind]" />
@@ -506,13 +557,13 @@ onBeforeUnmount(() => {
   position: relative;
 }
 
-/* The dashed flight path down the middle, with a solid line that fills as you scroll */
+/* The route runs from the first waypoint to the last: dashed ahead, solid behind the plane */
 .ab-path {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: var(--route-start, 0);
   left: var(--line-x);
   width: 2px;
+  height: calc(var(--route-end, 0px) - var(--route-start, 0px));
   translate: -1px 0;
   background: repeating-linear-gradient(180deg, #b9c6d6 0 6px, transparent 6px 14px);
 }
@@ -520,54 +571,71 @@ onBeforeUnmount(() => {
 .ab-path-fill {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(var(--progress, 0) * 100%);
+  height: max(0px, calc(var(--plane-y, 0px) - var(--route-start, 0px)));
   background: linear-gradient(180deg, var(--action), var(--gold));
+  transition: height 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* The plane parks on the waypoint it has reached, then hops to the next one */
 .ab-path-plane {
   position: absolute;
-  z-index: 2;
-  top: calc(var(--progress, 0) * 100%);
-  left: 50%;
+  z-index: 3;
+  top: var(--plane-y, 0);
+  left: var(--line-x);
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border-radius: 50%;
   color: #fff;
   background: var(--action);
   box-shadow:
-    0 0 0 6px rgb(11 90 156 / 15%),
-    0 8px 18px rgb(11 90 156 / 35%);
+    0 0 0 6px rgb(11 90 156 / 18%),
+    0 10px 20px rgb(11 90 156 / 35%);
   translate: -50% -50%;
+  transition:
+    top 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.3s ease,
+    scale 0.3s ease;
+}
+
+.ab-path-plane.is-parked {
+  opacity: 0;
+  scale: 0.6;
 }
 
 .ab-path-plane svg {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   rotate: 135deg;
 }
 
 .ab-milestones {
   position: relative;
+  display: grid;
+  /* standard height: every milestone row matches the tallest one, so the cards are
+     all the same size and the waypoints are evenly spaced */
+  grid-auto-rows: 1fr;
   margin: 0;
-  padding: 0;
+  padding: 40px 0 0;
   list-style: none;
 }
 
 .ab-milestone {
   display: grid;
   grid-template-columns: 1fr 64px 1fr;
-  align-items: center;
+  align-items: stretch;
   padding: 12px 0;
 }
 
-.ab-milestone + .ab-milestone {
-  /* desktop: let alternating cards interlock instead of stacking far apart */
+.ab-milestone {
+  /* desktop: let alternating cards interlock instead of stacking far apart.
+     Every row gets the same pull (the list's padding offsets the first), so all rows stay equal. */
   margin-top: -40px;
 }
 
 .ab-milestone-dot {
+  position: relative;
   z-index: 1;
   display: grid;
   width: 36px;
@@ -575,11 +643,15 @@ onBeforeUnmount(() => {
   grid-column: 2;
   grid-row: 1;
   place-items: center;
+  align-self: center;
   justify-self: center;
   border-radius: 50%;
   color: var(--action);
   background: var(--surface);
   box-shadow: 0 0 0 4px var(--shell), var(--shadow-card);
+  transition:
+    color 0.4s ease,
+    background 0.4s ease;
 }
 
 .ab-milestone-dot svg {
@@ -587,17 +659,65 @@ onBeforeUnmount(() => {
   height: 17px;
 }
 
-.ab-milestone.is-flying .ab-milestone-dot {
-  color: var(--navy);
-  background: var(--gold-light);
+/* Connector: a short line from each waypoint to its card */
+.ab-milestone-dot::after {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  width: 16px; /* the gap between the waypoint and its card */
+  height: 2px;
+  background: #c7d1dd;
+  content: '';
+  translate: 0 -1px;
+  transition: background 0.4s ease;
 }
 
-.ab-milestone.is-license .ab-milestone-dot {
+.ab-milestone.is-left .ab-milestone-dot::after {
+  right: 100%;
+}
+
+.ab-milestone.is-right .ab-milestone-dot::after {
+  left: 100%;
+}
+
+/* Waypoints light up once the plane has reached them */
+.ab-milestone.is-reached .ab-milestone-dot {
   color: #fff;
   background: var(--action);
 }
 
+.ab-milestone.is-reached.is-flying .ab-milestone-dot {
+  color: var(--navy);
+  background: var(--gold-light);
+}
+
+.ab-milestone.is-reached .ab-milestone-dot::after {
+  background: var(--gold);
+}
+
+.ab-milestone.is-current .ab-milestone-dot::before {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgb(193 133 37 / 45%);
+  content: '';
+  animation: ab-waypoint-pulse 2s ease-out infinite;
+}
+
+@keyframes ab-waypoint-pulse {
+  to {
+    box-shadow: 0 0 0 14px rgb(193 133 37 / 0%);
+  }
+}
+
+.ab-milestone.is-current .ab-milestone-card {
+  box-shadow: var(--shadow-lift);
+}
+
 .ab-milestone-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   grid-row: 1;
   padding: 20px 22px;
   border-radius: 20px;
@@ -918,7 +1038,8 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ab-badge {
+  .ab-badge,
+  .ab-milestone-dot::before {
     animation: none !important;
   }
 }
@@ -994,7 +1115,11 @@ onBeforeUnmount(() => {
     gap: 14px;
   }
 
-  .ab-milestone + .ab-milestone {
+  .ab-milestones {
+    padding-top: 0;
+  }
+
+  .ab-milestone {
     margin-top: 0;
   }
 
@@ -1006,6 +1131,17 @@ onBeforeUnmount(() => {
   .ab-milestone.is-right .ab-milestone-card {
     grid-column: 2;
     text-align: left;
+  }
+
+  /* one column: every connector points right, to its card */
+  .ab-milestone.is-left .ab-milestone-dot::after {
+    right: auto;
+    left: 100%;
+  }
+
+  .ab-path-plane {
+    width: 40px;
+    height: 40px;
   }
 
   .ab-values {

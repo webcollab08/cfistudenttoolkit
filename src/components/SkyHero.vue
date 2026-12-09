@@ -1,10 +1,10 @@
 <script setup lang="ts">
-// Full-width "above the clouds" page hero shared by Home, Toolkit, About and Contact.
+// Full-width "above the clouds" page hero shared by Home, Toolkit, About, Contact and Terms.
+// Every page gets the same standard height (sized to fit the About page's hero), so
+// moving between pages the sky never jumps; shorter content is centred in it.
 // Slots: eyebrow, title (the h1 content), default (lead paragraph), actions, after.
 import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import { prefersReducedMotion } from '../reveal'
-
-withDefaults(defineProps<{ size?: 'full' | 'compact' }>(), { size: 'full' })
 
 const routeId = `sky-route-${useId()}`
 const hero = ref<HTMLElement | null>(null)
@@ -35,7 +35,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header ref="hero" class="sky-hero" :class="`is-${size}`" :style="{ '--shift': `${shift}px` }">
+  <header ref="hero" class="sky-hero" :style="{ '--shift': `${shift}px` }">
     <div class="sky-bg" aria-hidden="true">
       <span class="sky-sun"></span>
       <span class="sky-cloud c1"></span>
@@ -86,8 +86,12 @@ onBeforeUnmount(() => {
   isolation: isolate;
 }
 
-.sky-hero.is-full {
-  min-height: min(720px, 92vh);
+.sky-hero {
+  /* standard height on every page; a much longer title could still grow it */
+  --sky-height: 780px;
+  display: flex;
+  align-items: center;
+  min-height: var(--sky-height);
 }
 
 .sky-bg {
@@ -183,23 +187,8 @@ onBeforeUnmount(() => {
   position: relative;
   width: min(1180px, 100%);
   margin: 0 auto;
-  padding: clamp(96px, 14vh, 150px) 48px 170px;
-}
-
-.is-compact .sky-inner {
-  padding: 84px 48px 170px;
-}
-
-/* Shorter hero: a shallower cloud bank so it stays below the text */
-.is-compact .sky-cloudbank {
-  height: 150px;
-}
-
-.is-compact .sky-bg {
-  background:
-    linear-gradient(180deg, transparent calc(100% - 80px), var(--shell) calc(100% - 8px)),
-    radial-gradient(120% 80% at 80% 0%, #2f86c2 0%, transparent 60%),
-    linear-gradient(180deg, #081a33 0%, #0b3a6b 50%, #2f7fb8 85%, #8fc3e0 100%);
+  /* fixed (not viewport-based) padding so the height is the same on every screen */
+  padding: 110px 48px 170px;
 }
 
 .sky-eyebrow {
@@ -231,10 +220,6 @@ onBeforeUnmount(() => {
   line-height: 1.04;
   text-shadow: 0 6px 30px rgb(8 26 51 / 35%);
   animation: sky-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-
-.is-compact h1 {
-  font-size: clamp(38px, 5.2vw, 64px);
 }
 
 .sky-hero h1 :deep(em) {
@@ -295,23 +280,20 @@ onBeforeUnmount(() => {
     margin-top: -28px;
   }
 
-  .sky-hero.is-full {
-    min-height: 0;
+  .sky-hero {
+    --sky-height: 744px;
   }
 
-  .sky-inner,
-  .is-compact .sky-inner {
+  .sky-inner {
     padding: 56px 20px 150px;
   }
 
   /* keep the cloud bank below the buttons so the outline button stays readable */
-  .sky-cloudbank,
-  .is-compact .sky-cloudbank {
+  .sky-cloudbank {
     height: 130px;
   }
 
-  .sky-bg,
-  .is-compact .sky-bg {
+  .sky-bg {
     background:
       linear-gradient(180deg, transparent calc(100% - 70px), var(--shell) calc(100% - 6px)),
       radial-gradient(120% 80% at 80% 0%, #2f86c2 0%, transparent 60%),

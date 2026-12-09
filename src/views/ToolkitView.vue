@@ -21,7 +21,7 @@ const patternPercent = computed(() => Math.round((patternLessonsDone.value / PAT
 
 <template>
   <section class="view toolkit-view">
-    <SkyHero size="compact">
+    <SkyHero>
       <template #eyebrow><PlaneTakeoff aria-hidden="true" /> Free practice tools</template>
       <template #title>Student Pilot <em>Toolkit</em></template>
       Bite-sized practice for the moments before your next lesson. Pick a track and work at your

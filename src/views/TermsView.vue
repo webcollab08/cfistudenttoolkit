@@ -64,7 +64,7 @@ function jumpTo(id: string) {
 
 <template>
   <section class="view terms-view">
-    <SkyHero size="compact">
+    <SkyHero>
       <template #eyebrow><FileText aria-hidden="true" /> Terms</template>
       <template #title>Terms of <em>Use.</em></template>
       Student Pilot Toolkit: Radio Check and the Traffic Pattern Trainer.
