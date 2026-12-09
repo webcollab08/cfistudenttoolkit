@@ -3,6 +3,8 @@ import { ArrowLeft, Menu as MenuIcon, PlaneTakeoff, X } from '@lucide/vue'
 import { provide, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import BookingDialog from './components/BookingDialog.vue'
+import RouteProgress from './components/RouteProgress.vue'
+import BackToTop from './components/BackToTop.vue'
 import { openBookingKey } from './booking'
 import type { SessionId } from './data/offers'
 
@@ -39,6 +41,7 @@ watch(
 
 <template>
   <div class="site">
+    <RouteProgress />
     <header class="site-header">
       <div class="site-header-inner">
         <RouterLink class="site-brand" to="/" aria-label="CFI Aira home. Confidence before takeoff.">
@@ -114,6 +117,7 @@ watch(
       </p>
     </footer>
 
+    <BackToTop />
     <BookingDialog ref="booking" />
   </div>
 </template>

@@ -565,10 +565,6 @@ label.topic-chip:focus-within {
 }
 
 @media (max-width: 560px) {
-  .site-brand-copy small {
-    display: none;
-  }
-
   .field-row,
   .fact-grid {
     grid-template-columns: 1fr;

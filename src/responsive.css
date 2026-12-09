@@ -145,3 +145,29 @@
   padding-right: var(--gutter);
   padding-left: var(--gutter);
 }
+
+/* Phones: keep the "Student Pilot Toolkit" subtitle, a touch smaller so it fits beside Menu. */
+@media (max-width: 560px) {
+  .site-brand-copy small {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
+/* Very narrow phones: tighten the brand so the subtitle still fits. */
+@media (max-width: 360px) {
+  .site-brand {
+    gap: 8px;
+  }
+
+  .site-brand-copy small {
+    font-size: 10px;
+  }
+}
+
+/* Phones and small tablets: drop the About photo so the story comes first. */
+@media (max-width: 760px) {
+  .about-photo {
+    display: none;
+  }
+}
